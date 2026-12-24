@@ -184,7 +184,7 @@ export const ShieldContactSection: React.FC = () => {
     const waUrl = `https://wa.me/917397732494?text=${encodeURIComponent(text)}`;
 
     setTimeout(() => {
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     }, 700);
   };
 

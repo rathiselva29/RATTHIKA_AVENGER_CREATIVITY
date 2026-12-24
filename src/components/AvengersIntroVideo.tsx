@@ -268,10 +268,8 @@ export const AvengersIntroVideo: React.FC<AvengersIntroVideoProps> = ({ isOpen, 
               transformOrigin: 'center center'
             }}
           >
-            <source src="/assets/aistudio/avenger_straight.mp4" type="video/mp4" />
-            <source src="/public/assets/aistudio/avenger_straight.mp4" type="video/mp4" />
-            <source src="/assets/aistudio/avenger_19061044.mp4" type="video/mp4" />
-            <source src="/public/assets/aistudio/avenger_19061044.mp4" type="video/mp4" />
+            <source src={`${import.meta.env.BASE_URL}assets/aistudio/avenger_straight.mp4`} type="video/mp4" />
+            <source src={`${import.meta.env.BASE_URL}assets/aistudio/avenger_19061044.mp4`} type="video/mp4" />
           </video>
 
           {/* Holographic Scrim / HUD Layer (Adjusts based on display mode) */}

@@ -68,7 +68,7 @@ export const HawkeyeServicesSection: React.FC = () => {
   const handleWhatsAppInquiry = (pkg: ServicePackage) => {
     soundEffects.playArrowLock();
     const encodedMsg = encodeURIComponent(pkg.whatsappMessage);
-    window.open(`https://wa.me/917397732494?text=${encodedMsg}`, '_blank');
+    window.open(`https://wa.me/917397732494?text=${encodedMsg}`, '_blank', 'noopener,noreferrer');
   };
 
   const showPackages = introPhase === 'done';

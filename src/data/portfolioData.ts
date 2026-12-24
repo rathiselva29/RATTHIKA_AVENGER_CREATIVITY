@@ -1,4 +1,9 @@
 import cillianPortrait from '../assets/images/cillian_profile_portrait_1798011154401.jpg';
+import vyEnterprisesBanner from '../assets/images/vy_enterprises_banner_1794302272371.jpg';
+import artikaCreationsBanner from '../assets/images/artika_creations_banner_1794302274633.jpg';
+import habitflowAppBanner from '../assets/images/habitflow_app_banner_1794302275319.jpg';
+import loveloopKeepsakeBanner from '../assets/images/loveloop_keepsake_banner_1794302274603.jpg';
+import womenSafetyIotBanner from '../assets/images/women_safety_iot_banner_1794302275096.jpg';
 
 export interface ProjectItem {
   id: string;
@@ -201,7 +206,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "B2B Wholesale Eco Tableware Portal",
       companyType: "Eco-Friendly Areca Palm Leaf Biodegradable Tableware Manufacturer & Exporter",
       category: "business",
-      bannerImage: "/src/assets/images/vy_enterprises_banner_1794302272371.jpg",
+      bannerImage: vyEnterprisesBanner,
       description: "A comprehensive B2B wholesale digital platform and lead generation engine for export-grade areca palm leaf dinnerware, plates, bowls, and sustainable packaging.",
       problem: "The client was a regional tableware manufacturer relying solely on offline distributors with zero Google presence, missing high-ticket export RFQ inquiries from international buyers.",
       solution: "Engineered a responsive commercial web portal with custom brand logo, full product dimension matrices, Google Search Console indexing, local SEO ranking, and direct 1-click WhatsApp RFQ funnels.",
@@ -229,7 +234,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Art Studio, Gallery & Custom Keepsakes",
       companyType: "Luxury Handcrafted Resin Art, Canvas Paintings & Celebration Keepsake Studio",
       category: "art",
-      bannerImage: "/src/assets/images/artika_creations_banner_1794302274633.jpg",
+      bannerImage: artikaCreationsBanner,
       description: "Flagship art-business website and brand identity system. Built to showcase handcrafted resin art, acrylic canvases, celebration keepsakes, and manage client commission flows.",
       problem: "Traditional art commissions suffered from high customer drop-off on Instagram DMs due to messy price inquiries and lack of high-resolution artwork inspection.",
       solution: "Built an immersive digital gallery storefront with custom boutique branding, interactive artwork inspection modals, commission request forms, and multi-channel order routing.",
@@ -256,7 +261,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Daily Habit Tracking & Streak Engine",
       companyType: "Productivity, Daily Routine & Wellness Progressive Web Application (PWA)",
       category: "pwa",
-      bannerImage: "/src/assets/images/habitflow_app_banner_1794302275319.jpg",
+      bannerImage: habitflowAppBanner,
       description: "A high-performance productivity application engineered to help users build enduring daily routines, track streak analytics, and manage task matrices with offline local state persistence.",
       problem: "Most habit apps require continuous internet connectivity, heavy monthly subscriptions, and slow cloud sync that frustrates daily check-ins.",
       solution: "Engineered an offline-first Progressive Web App (PWA) with client-side IndexedDB caching, algorithmic streak calculations, and Android APK packaging for mobile use.",
@@ -283,7 +288,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Celebration, Memory Timelines & Keepsakes",
       companyType: "Bespoke Digital Greeting, Memory Timelines & Romantic Celebration Platform",
       category: "art",
-      bannerImage: "/src/assets/images/loveloop_keepsake_banner_1794302274603.jpg",
+      bannerImage: loveloopKeepsakeBanner,
       description: "Bespoke personalized digital keepsake suite crafted for intimate celebrations, anniversary memories, secret surprise reveals, and secure digital greeting experiences.",
       problem: "Physical greeting cards are easily discarded and lack multimedia memories, audio songs, and interactive surprises for special relationship milestones.",
       solution: "Created an interactive storytelling web application with passcode-protected surprise reveals, background music synchronization, and glowing starlight visual design.",
@@ -310,7 +315,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Hardware Telemetry & Emergency Alert Wearable",
       companyType: "Embedded IoT Smart Hardware & Emergency Distress Beacon Research Project",
       category: "iot",
-      bannerImage: "/src/assets/images/women_safety_iot_banner_1794302275096.jpg",
+      bannerImage: womenSafetyIotBanner,
       description: "Developed an IoT-based women safety system for rapid emergency assistance and real-time safety monitoring. Automatically detects emergency conditions and triggers instant alerts to predefined contacts.",
       problem: "Smartphone-based panic buttons require unlocking screens and launching apps, which is impossible during immediate physical distress or dangerous situations.",
       solution: "Designed a discrete wearable hardware prototype using an ESP8266 microcontroller and GPS sensor that transmits instant coordinates to emergency contacts with a single button press.",

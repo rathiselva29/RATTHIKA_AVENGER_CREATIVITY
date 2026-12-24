@@ -8,8 +8,7 @@ import { ThorMjolnirPowerEffect } from './ThorMjolnirPowerEffect';
 import ironmanCutout from '../assets/images/ironman_cutout.png';
 import cillianPortrait from '../assets/images/cillian_profile_portrait_1798011154401.jpg';
 
-const NATASHA_PORTRAIT_PRIMARY = '/assets/aistudio/1106548570982711812_9da37aa2.jpeg';
-const NATASHA_PORTRAIT_FALLBACK = '/public/assets/aistudio/1106548570982711812_9da37aa2.jpeg';
+const NATASHA_PORTRAIT_URL = `${import.meta.env.BASE_URL}assets/aistudio/1106548570982711812_9da37aa2.jpeg`;
 
 interface IronManHeroSectionProps {
   onOpenIntroVideo: () => void;
@@ -22,7 +21,6 @@ export const IronManHeroSection: React.FC<IronManHeroSectionProps> = ({
 }) => {
   const [isHoveringPortrait, setIsHoveringPortrait] = useState<boolean>(false);
   const [fullRevealMode, setFullRevealMode] = useState<boolean>(false);
-  const [natashaImgSrc, setNatashaImgSrc] = useState<string>(NATASHA_PORTRAIT_PRIMARY);
 
   const portraitCardRef = useRef<HTMLDivElement | null>(null);
   const maskLayerRef = useRef<HTMLImageElement | null>(null);
@@ -203,15 +201,10 @@ export const IronManHeroSection: React.FC<IronManHeroSectionProps> = ({
               {/* Layer 1 (Top Cover): Natasha Romanoff Portrait with Cursor Spotlight Mask */}
               <img
                 ref={maskLayerRef}
-                src={natashaImgSrc}
+                src={NATASHA_PORTRAIT_URL}
                 alt="Natasha Romanoff - Black Widow"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                onError={() => {
-                  if (natashaImgSrc !== NATASHA_PORTRAIT_FALLBACK) {
-                    setNatashaImgSrc(NATASHA_PORTRAIT_FALLBACK);
-                  }
-                }}
                 className="absolute inset-0 w-full h-full object-cover object-top select-none"
                 style={{
                   maskImage: 'radial-gradient(circle 0px at 50% 42%, transparent 0%, black 100%)',
