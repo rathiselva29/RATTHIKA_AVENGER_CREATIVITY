@@ -22,14 +22,14 @@ export default function App() {
     const sectionToHero: Record<string, string> = {
       hero: 'iron-man',
       about: 'captain-america',
+      projects: 'spider-man',
       marketing: 'thor',
       skills: 'hulk',
       services: 'hawkeye',
-      projects: 'spider-man',
       contact: 'loki'
     };
 
-    const sectionIds = ['hero', 'about', 'marketing', 'skills', 'services', 'projects', 'contact'];
+    const sectionIds = ['hero', 'about', 'projects', 'marketing', 'skills', 'services', 'contact'];
     let ticking = false;
 
     const updateActiveHero = () => {
@@ -88,7 +88,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090b10] text-slate-100 flex flex-col relative selection:bg-red-600 selection:text-white">
+    <div className="min-h-screen bg-[#090b10] text-slate-100 flex flex-col relative selection:bg-red-600 selection:text-white overflow-x-clip">
       {/* Smooth Parallax Multi-Depth Canvas Background with Marvel Video */}
       <ParallaxBackground
         activeHeroColor={currentHeroData.color}
@@ -102,33 +102,33 @@ export default function App() {
         onOpenIntroVideo={() => setIntroVideoOpen(true)}
       />
 
-      {/* Global Spider-Man Web-Swing Scrolling Effect (latches onto UI elements & swings section to section) */}
+      {/* Global Spider-Man Web-Swing Scrolling Effect */}
       <SpiderManScrollWeb />
 
       {/* Main Content Flow — Section by Section Avenger Representation */}
       <main className="flex-1 relative z-10">
-        {/* 01. Iron Man: Superhero Command Deck & High-Performance Web Systems */}
+        {/* 01. Iron Man: Home & Command Deck */}
         <IronManHeroSection
           onOpenIntroVideo={() => setIntroVideoOpen(true)}
           onExploreProjects={handleExploreProjects}
         />
 
-        {/* 02. Captain America: Academic Foundation, Identity & Leadership */}
+        {/* 02. Captain America: About Me & Academic Foundation */}
         <CaptainAmericaAboutSection />
 
-        {/* 03. Black Widow: Digital Marketing & Modern Web Development */}
-        <BlackWidowMarketingSection />
-
-        {/* 04. The Incredible Hulk: Heavy Gamma Compute, Python ML & Skills Arsenal */}
-        <HulkSkillsSection />
-
-        {/* 05. Hawkeye: Bullseye Targeting & Service Packages */}
-        <HawkeyeServicesSection />
-
-        {/* 06. Spider-Man: Friendly Neighborhood Web Apps & Artika Creations */}
+        {/* 03. Spider-Man: Web-Verse Flagship Projects Orbit */}
         <SpiderManProjectsSection />
 
-        {/* 07. S.H.I.E.L.D. Secure Comms Hub: Direct Contact & Inquiry Dispatch */}
+        {/* 04. Thor: Digital Marketing & Modern Web Development */}
+        <BlackWidowMarketingSection />
+
+        {/* 05. The Incredible Hulk: Skills & Glass Widget Stack */}
+        <HulkSkillsSection />
+
+        {/* 06. Hawkeye: Bullseye Service Packages */}
+        <HawkeyeServicesSection />
+
+        {/* 07. Loki: Timeline Convergence Hub & Contact */}
         <ShieldContactSection />
       </main>
 

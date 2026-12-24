@@ -111,6 +111,36 @@ h1, h2, h3, h4, .font-display {
   pointer-events: none;
 }
 
+/* GPU-composited lightweight float utilities (zero JS main-thread cost) */
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-soft {
+  animation: floatSoft 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-soft-slow {
+  animation: floatSoft 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-soft-fast {
+  animation: floatSoft 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+html, body {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

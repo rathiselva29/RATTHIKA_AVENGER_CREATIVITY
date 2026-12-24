@@ -10,7 +10,7 @@ import { ProjectsOrbitSlideshow } from './ProjectsOrbitSlideshow';
 export const SpiderManProjectsSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(null);
-  const heroData = PORTFOLIO_DATA.avengers[5]; // Spider-Man
+  const heroData = PORTFOLIO_DATA.avengers.find((h) => h.id === 'spider-man') || PORTFOLIO_DATA.avengers[2]; // Spider-Man
 
   const categories = [
     { id: 'all', label: 'All Projects' },
@@ -35,28 +35,28 @@ export const SpiderManProjectsSection: React.FC = () => {
   };
 
   return (
-    <section id="projects" className="relative py-24 bg-gradient-to-b from-[#090b10] via-red-950/20 to-[#090b10] border-t border-zinc-900 overflow-x-clip">
+    <section id="projects" className="relative py-14 sm:py-24 bg-gradient-to-b from-[#090b10] via-red-950/20 to-[#090b10] border-t border-zinc-900 overflow-x-clip">
       {/* Spider-Man Corner Web Overlay */}
       <SpiderManCornerWeb />
 
       {/* Spider-Man Face Peeking in from the top corner */}
       <SpiderManFacePeeking />
 
-      {/* Spider web ambient glow */}
-      <div className="absolute top-1/3 left-10 w-[550px] h-[550px] bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Static ambient glow */}
+      <div className="absolute top-1/3 left-10 w-[360px] sm:w-[550px] h-[360px] sm:h-[550px] bg-radial from-red-600/12 to-transparent rounded-full pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-radial from-blue-600/12 to-transparent rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-2 sm:gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/50 border border-red-600/40 text-xs font-mono text-red-300 mb-3">
-              <span className="text-sm">🕸️</span>
-              <span className="font-bold tracking-wider uppercase">06 // {heroData.name} Protocol</span>
-              <span className="text-zinc-500">·</span>
-              <span className="text-blue-300 font-semibold">Web-Verse Orbit Slideshow</span>
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-red-950/50 border border-red-600/40 text-[10px] sm:text-xs font-mono text-red-300 mb-2 sm:mb-3">
+              <span className="text-xs sm:text-sm">🕸️</span>
+              <span className="font-bold tracking-wider uppercase">03 // {heroData.name} Protocol</span>
+              <span className="text-zinc-500 hidden sm:inline">·</span>
+              <span className="text-blue-300 font-semibold hidden sm:inline">Web-Verse Orbit Slideshow</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
               Web-Verse Flagship Projects Orbit
             </h2>
           </div>
@@ -93,32 +93,33 @@ export const SpiderManProjectsSection: React.FC = () => {
           onInspectProject={handleOpenModal}
         />
 
-        {/* Artika Brand Studio & Creative Gallery Spotlight */}
-        <div className="mt-16 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-red-950/40 border border-zinc-800 relative overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-400 uppercase font-bold mb-2">
-                <Palette className="w-4 h-4 text-amber-400" />
-                <span>ARTIKA CREATIONS · WHERE CODE MEETS ART</span>
+        {/* Artika Brand Studio & Creative Gallery Spotlight (side-by-side on mobile too!) */}
+        <div className="mt-10 sm:mt-16 p-3.5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-red-950/40 border border-zinc-800 relative overflow-hidden">
+          <div className="grid grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center">
+            <div className="col-span-7 sm:col-span-7 lg:col-span-8 min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[9px] sm:text-xs font-mono text-amber-400 uppercase font-bold mb-1 sm:mb-2">
+                <Palette className="w-3 h-3 sm:w-4 sm:h-4 text-amber-400 shrink-0" />
+                <span className="truncate">ARTIKA CREATIONS</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-white">
-                Bespoke Handcrafted Resin Art & Digital Gallery
+              <h3 className="text-sm sm:text-2xl lg:text-3xl font-black text-white leading-tight">
+                Handcrafted Resin Art &amp; Digital Gallery
               </h3>
-              <p className="text-xs sm:text-sm text-zinc-300 mt-2 max-w-xl">
-                Handcrafted resin art, canvases, and custom keepsakes built into a live storefront.
+              <p className="text-[10px] sm:text-sm text-zinc-300 mt-1 sm:mt-2 max-w-xl leading-snug">
+                Resin art, canvases, and custom keepsakes built into a live storefront.
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="mt-2.5 sm:mt-4 flex flex-wrap items-center gap-1.5 sm:gap-3">
                 <a
                   href="https://artika-creations.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundEffects.playWebThwip()}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold text-xs flex items-center gap-2 transition-all shadow-md shadow-red-950"
+                  className="px-2.5 sm:px-5 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold text-[10px] sm:text-xs flex items-center gap-1 sm:gap-2 transition-colors shadow-md shadow-red-950"
                 >
-                  <Globe className="w-4 h-4" />
-                  <span>Visit Artika Live Storefront</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <Globe className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
+                  <span className="sm:hidden">Visit Artika</span>
+                  <span className="hidden sm:inline">Visit Artika Live Storefront</span>
+                  <ExternalLink className="w-3 h-3 hidden sm:inline" />
                 </a>
 
                 <a
@@ -126,33 +127,33 @@ export const SpiderManProjectsSection: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundEffects.playArrowLock()}
-                  className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 font-semibold text-xs flex items-center gap-2 transition-colors"
+                  className="hidden sm:flex px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 font-semibold text-xs items-center gap-2 transition-colors"
                 >
-                  <span>Commission Custom Keepsake (24-48h Delivery)</span>
+                  <span>Commission Keepsake (24-48h)</span>
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-4 p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800">
-              <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block mb-2">
-                Creative Catalog Domains:
+            <div className="col-span-5 sm:col-span-5 lg:col-span-4 p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-zinc-900/60 border border-zinc-800 min-w-0">
+              <span className="text-[8px] sm:text-[11px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5 sm:mb-2 truncate">
+                Catalog:
               </span>
-              <ul className="space-y-2 text-xs text-zinc-300">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  <span>Custom Canvases & Handcrafted Resin Art</span>
+              <ul className="space-y-1 sm:space-y-2 text-[9px] sm:text-xs text-zinc-300 leading-tight">
+                <li className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                  <span>Resin &amp; Canvases</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                  <span>Celebration Keepsakes & Interactive Surprise Pages</span>
+                <li className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                  <span>Keepsake Pages</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                  <span>Agency Ad Banners & High-Impact Posters</span>
+                <li className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                  <span>Ad Banners</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Eco-Packaging & Brand Vector Emblems</span>
+                <li className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                  <span>Brand Emblems</span>
                 </li>
               </ul>
             </div>

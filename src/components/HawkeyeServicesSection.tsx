@@ -8,7 +8,7 @@ import { HawkeyeArcheryReticle } from './AvengerCharacterEffects';
 import hawkeyeCutout from '../assets/images/hawkeye_cutout.png';
 
 export const HawkeyeServicesSection: React.FC = () => {
-  const heroData = PORTFOLIO_DATA.avengers[4]; // Hawkeye
+  const heroData = PORTFOLIO_DATA.avengers.find((h) => h.id === 'hawkeye') || PORTFOLIO_DATA.avengers[5]; // Hawkeye
   const sectionRef = useRef<HTMLElement | null>(null);
   const hasPlayedRef = useRef<boolean>(false);
 
@@ -77,30 +77,32 @@ export const HawkeyeServicesSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="services"
-      className="relative py-24 bg-gradient-to-b from-[#090b10] via-purple-950/25 to-[#090b10] border-t border-zinc-900 overflow-hidden"
+      className="relative py-14 sm:py-24 bg-gradient-to-b from-[#090b10] via-purple-950/25 to-[#090b10] border-t border-zinc-900 overflow-hidden"
     >
       {/* Subtle Hawkeye PNG Cutout Background */}
       <img
         src={hawkeyeCutout}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-10 sm:right-0 top-12 w-[320px] sm:w-[440px] opacity-[0.18] mix-blend-screen object-contain"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute -right-10 sm:right-0 top-12 w-[240px] sm:w-[420px] opacity-[0.16] mix-blend-screen object-contain"
       />
 
-      {/* Background Purple Glow */}
-      <div className="absolute top-1/2 right-10 w-[500px] h-[500px] bg-purple-600/12 rounded-full blur-3xl pointer-events-none" />
+      {/* Static lightweight glow */}
+      <div className="absolute top-1/2 right-10 w-[300px] sm:w-[480px] h-[300px] sm:h-[480px] bg-radial from-purple-600/14 to-transparent rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-2 sm:gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/50 border border-purple-600/40 text-xs font-mono text-purple-300 mb-3">
-              <Target className="w-3.5 h-3.5 text-purple-400" />
-              <span className="font-bold tracking-wider uppercase">05 // {heroData.name} Protocol</span>
-              <span className="text-zinc-500">·</span>
-              <span className="text-purple-200 font-semibold">Packages &amp; Business Solutions</span>
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-purple-950/50 border border-purple-600/40 text-[10px] sm:text-xs font-mono text-purple-300 mb-2 sm:mb-3">
+              <Target className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-purple-400" />
+              <span className="font-bold tracking-wider uppercase">06 // {heroData.name} Protocol</span>
+              <span className="text-zinc-500 hidden sm:inline">·</span>
+              <span className="text-purple-200 font-semibold hidden sm:inline">Packages &amp; Business Solutions</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
               Bullseye Business Service Packages
             </h2>
           </div>
@@ -144,32 +146,34 @@ export const HawkeyeServicesSection: React.FC = () => {
               exit={{ opacity: 0, scale: 1.08, filter: 'blur(8px)' }}
               transition={{ duration: 0.4 }}
               style={{ perspective: '1200px' }}
-              className="relative min-h-[420px] sm:min-h-[460px] rounded-3xl bg-zinc-950/90 border-2 border-purple-500/50 shadow-[0_0_80px_-15px_rgba(168,85,247,0.55)] overflow-hidden flex items-center justify-center"
+              className="relative min-h-[260px] sm:min-h-[440px] rounded-2xl sm:rounded-3xl bg-zinc-950/90 border-2 border-purple-500/50 shadow-[0_0_60px_-15px_rgba(168,85,247,0.5)] overflow-hidden flex items-center justify-center"
             >
               {/* Atmospheric purple storm */}
               <div className="absolute inset-0 bg-gradient-to-r from-purple-950/90 via-zinc-950/60 to-fuchsia-950/80 pointer-events-none" />
 
               {/* 3D Perspective Hawkeye Aiming Cutout */}
               <motion.div
-                className="relative z-10 flex items-center justify-between w-full px-6 sm:px-14"
+                className="relative z-10 flex items-center justify-between w-full px-4 sm:px-14"
                 animate={{
                   rotateY: introPhase === 'aiming' ? [18, 4] : [-2, -12],
-                  scale: introPhase === 'aiming' ? [0.95, 1.08] : [1.08, 1.2],
+                  scale: introPhase === 'aiming' ? [0.95, 1.06] : [1.06, 1.15],
                 }}
                 transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
                 style={{ transformStyle: 'preserve-3d' }}
               >
-                <div className="relative w-52 sm:w-72 h-[340px] sm:h-[400px] shrink-0">
+                <div className="relative w-32 sm:w-64 lg:w-72 h-[210px] sm:h-[360px] lg:h-[400px] shrink-0">
                   <img
                     src={hawkeyeCutout}
                     alt="Hawkeye aiming glowing purple arrow"
-                    className="w-full h-full object-contain drop-shadow-[0_0_32px_rgba(192,132,252,0.85)]"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain"
                   />
                   {/* Charging bowstring energy node */}
                   <motion.div
-                    className="absolute top-[42%] right-[12%] w-10 h-10 rounded-full bg-fuchsia-400/80 blur-md"
+                    className="absolute top-[42%] right-[12%] w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-fuchsia-400/80 blur-md"
                     animate={{
-                      scale: introPhase === 'aiming' ? [0.4, 2.2] : [2.4, 0.2],
+                      scale: introPhase === 'aiming' ? [0.4, 2.0] : [2.2, 0.2],
                       opacity: introPhase === 'aiming' ? [0.3, 1] : [1, 0],
                     }}
                     transition={{ duration: 0.9 }}
@@ -235,44 +239,48 @@ export const HawkeyeServicesSection: React.FC = () => {
               </div>
             </motion.div>
           ) : (
-            /* 3 Package Cards revealed after Hawkeye's 3D arrow strikes bullseye! */
+            /* 3 Package Cards — 2 Columns Side-by-Side on Mobile, 3 Columns on Desktop! */
             <motion.div
               key="hawkeye-packages-grid"
-              initial={{ opacity: 0, y: 26, scale: 0.96 }}
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch"
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-8 items-stretch"
             >
               {PORTFOLIO_DATA.packages.map((pkg, idx) => {
                 const isPopular = pkg.popular;
+                const isThird = idx === 2;
                 return (
                   <div
                     key={idx}
-                    className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 relative border backdrop-blur-xl ${
+                    className={`rounded-xl sm:rounded-2xl p-3 sm:p-6 lg:p-8 flex flex-col justify-between transition-colors relative border backdrop-blur-md min-w-0 ${
+                      isThird ? 'col-span-2 lg:col-span-1' : ''
+                    } ${
                       isPopular
-                        ? 'bg-zinc-950/90 border-purple-500 shadow-2xl shadow-purple-950/50 lg:-translate-y-2'
-                        : 'bg-zinc-950/75 border-zinc-800 hover:border-purple-500/50'
+                        ? 'bg-zinc-950/92 border-purple-500 shadow-2xl shadow-purple-950/50 lg:-translate-y-2'
+                        : 'bg-zinc-950/80 border-zinc-800 hover:border-purple-500/50'
                     }`}
                   >
                     {isPopular && (
-                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[11px] font-mono font-bold tracking-wider uppercase shadow-md flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                        MOST POPULAR // HIGH IMPACT
+                      <div className="absolute -top-2.5 sm:-top-3.5 left-1/2 -translate-x-1/2 px-2 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[8px] sm:text-[11px] font-mono font-bold tracking-wider uppercase shadow-md flex items-center gap-1 whitespace-nowrap">
+                        <Sparkles className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-amber-300" />
+                        <span className="sm:hidden">POPULAR</span>
+                        <span className="hidden sm:inline">MOST POPULAR // HIGH IMPACT</span>
                       </div>
                     )}
 
                     <div>
-                      <div className="text-xs font-mono text-purple-400 font-bold tracking-widest uppercase mb-1">
+                      <div className="text-[8px] sm:text-xs font-mono text-purple-400 font-bold tracking-wider uppercase mb-0.5 sm:mb-1 truncate">
                         {pkg.level}
                       </div>
-                      <h3 className="text-2xl font-black text-white mb-2">
+                      <h3 className="text-sm sm:text-xl lg:text-2xl font-black text-white mb-1 sm:mb-2 leading-tight">
                         {pkg.title}
                       </h3>
-                      <p className="text-xs text-zinc-400 mb-4 font-medium leading-relaxed">
+                      <p className="text-[10px] sm:text-xs text-zinc-400 mb-2.5 sm:mb-4 font-medium leading-snug sm:leading-relaxed">
                         {pkg.tagline}
                       </p>
 
-                      <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 mb-6">
+                      <div className="hidden sm:block p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 mb-5">
                         <span className="text-[10px] font-mono text-zinc-400 block uppercase">
                           Target Audience:
                         </span>
@@ -281,21 +289,21 @@ export const HawkeyeServicesSection: React.FC = () => {
                         </span>
                       </div>
 
-                      <div className="space-y-2.5 mb-8">
-                        <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mb-2">
-                          Package Deliverables:
+                      <div className={`space-y-1.5 sm:space-y-2.5 mb-4 sm:mb-8 ${isThird ? 'grid grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-1.5 space-y-0 lg:space-y-2.5' : ''}`}>
+                        <div className={`text-[8px] sm:text-[11px] font-mono text-zinc-400 uppercase tracking-wider mb-1 ${isThird ? 'col-span-2 lg:col-span-1' : ''}`}>
+                          Deliverables:
                         </div>
                         {pkg.deliverables.map((item, dIdx) => (
-                          <div key={dIdx} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                            <Check className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                          <div key={dIdx} className="flex items-start gap-1.5 sm:gap-2.5 text-[9px] sm:text-xs text-zinc-300 leading-tight sm:leading-normal">
+                            <Check className="w-3 h-3 sm:w-4 sm:h-4 text-purple-400 shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-zinc-800/80">
-                      <div className="mb-4">
+                    <div className="pt-2.5 sm:pt-4 border-t border-zinc-800/80">
+                      <div className="hidden sm:block mb-4">
                         <span className="text-xs font-mono text-zinc-400 block">
                           Custom Pricing:
                         </span>
@@ -304,25 +312,27 @@ export const HawkeyeServicesSection: React.FC = () => {
                         </span>
                       </div>
 
-                      <div className="flex flex-col gap-2">
+                      <div className="flex flex-col gap-1.5 sm:gap-2">
                         <button
                           onClick={() => handleWhatsAppInquiry(pkg)}
-                          className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                          className={`w-full py-2 sm:py-3 px-2 sm:px-4 rounded-lg sm:rounded-xl font-bold text-[10px] sm:text-xs flex items-center justify-center gap-1 sm:gap-2 transition-colors cursor-pointer ${
                             isPopular
                               ? 'bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-950/60'
                               : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700'
                           }`}
                         >
-                          <MessageSquare className="w-4 h-4 text-emerald-400" />
-                          <span>Start on WhatsApp</span>
+                          <MessageSquare className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
+                          <span className="sm:hidden">WhatsApp</span>
+                          <span className="hidden sm:inline">Start on WhatsApp</span>
                         </button>
 
                         <a
                           href="#contact"
                           onClick={() => soundEffects.playHudBeep()}
-                          className="text-center text-xs text-zinc-400 hover:text-white py-1 font-medium transition-colors"
+                          className="text-center text-[9px] sm:text-xs text-zinc-400 hover:text-white py-0.5 font-medium transition-colors"
                         >
-                          Or submit formal project brief ↓
+                          <span className="sm:hidden">Send Brief ↓</span>
+                          <span className="hidden sm:inline">Or submit formal project brief ↓</span>
                         </a>
                       </div>
                     </div>

@@ -123,6 +123,20 @@ export const PORTFOLIO_DATA = {
       badge: "The First Avenger"
     },
     {
+      id: "spider-man",
+      name: "Spider-Man",
+      alterEgo: "Peter Parker",
+      symbol: "Web Shooter",
+      sectionId: "projects",
+      sectionName: "Projects & Artika Gallery",
+      roleMapping: "Responsive Web Development & Creative Artika Gallery",
+      quote: "With great power comes great responsibility.",
+      color: "#DC2626",
+      accent: "#2563EB",
+      bgGlow: "rgba(220, 38, 38, 0.15)",
+      badge: "Web-Slinger"
+    },
+    {
       id: "thor",
       name: "Thor",
       alterEgo: "God of Thunder",
@@ -163,20 +177,6 @@ export const PORTFOLIO_DATA = {
       accent: "#FBBF24",
       bgGlow: "rgba(124, 58, 237, 0.15)",
       badge: "Bullseye Delivery"
-    },
-    {
-      id: "spider-man",
-      name: "Spider-Man",
-      alterEgo: "Peter Parker",
-      symbol: "Web Shooter",
-      sectionId: "projects",
-      sectionName: "Projects & Artika Gallery",
-      roleMapping: "Responsive Web Development & Creative Artika Gallery",
-      quote: "With great power comes great responsibility.",
-      color: "#DC2626",
-      accent: "#2563EB",
-      bgGlow: "rgba(220, 38, 38, 0.15)",
-      badge: "Web-Slinger"
     },
     {
       id: "loki",

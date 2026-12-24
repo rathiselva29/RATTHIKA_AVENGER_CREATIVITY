@@ -129,106 +129,84 @@ const GlassSkillCard: React.FC<{ skill: GlassSkillProps; index: number; gammaBoo
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 20, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.92 }}
-      transition={{ duration: 0.35, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.94 }}
+      transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.2) }}
     >
-      <motion.div
-        animate={{ y: [0, -7, 0] }}
-        transition={{
-          duration: 3.6 + (index % 3) * 0.55,
-          repeat: Infinity,
-          ease: 'easeInOut',
-          delay: (index % 4) * 0.28,
-        }}
-        whileHover={{ y: -12, scale: 1.02 }}
+      <div
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setHoverSpot((prev) => ({ ...prev, active: false }))}
-        className="relative group h-full p-5 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-white/15 hover:border-emerald-400/50 shadow-[0_18px_42px_-10px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden transition-colors"
+        className="relative group h-full p-3 sm:p-5 rounded-2xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-white/15 hover:border-emerald-400/50 shadow-[0_14px_32px_-10px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)] overflow-hidden transition-all duration-300 hover:-translate-y-1.5 animate-float-soft-slow"
+        style={{ animationDelay: `${(index % 4) * 0.35}s` }}
       >
-      {/* Dynamic cursor-tracked specular glass reflection */}
-      <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-        style={{
-          opacity: hoverSpot.active ? 1 : 0,
-          background: `radial-gradient(240px circle at ${hoverSpot.x}% ${hoverSpot.y}%, rgba(52, 211, 153, 0.18), rgba(56, 189, 248, 0.08) 45%, transparent 75%)`,
-        }}
-      />
+        {/* Dynamic cursor-tracked specular glass reflection */}
+        <div
+          className="hidden sm:block absolute inset-0 pointer-events-none transition-opacity duration-300"
+          style={{
+            opacity: hoverSpot.active ? 1 : 0,
+            background: `radial-gradient(220px circle at ${hoverSpot.x}% ${hoverSpot.y}%, rgba(52, 211, 153, 0.16), rgba(56, 189, 248, 0.06) 45%, transparent 75%)`,
+          }}
+        />
 
-      {/* Top Glass Sheen Diagonal Sweep */}
-      <div className="pointer-events-none absolute -inset-full w-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-[350%] transition-transform duration-1000 ease-out" />
+        <div className="relative z-10 flex items-center justify-between gap-2 mb-2 sm:mb-3.5">
+          <div className="min-w-0">
+            <span className="text-[8px] sm:text-[10px] font-mono text-emerald-300/90 uppercase tracking-wider block truncate">
+              {skill.category}
+            </span>
+            <span className="text-xs sm:text-base font-bold text-white leading-snug block">
+              {skill.name}
+            </span>
+          </div>
 
-      <div className="relative z-10 flex items-center justify-between gap-3 mb-3.5">
-        <div>
-          <span className="text-[10px] font-mono text-emerald-300/90 uppercase tracking-wider block">
-            {skill.category}
-          </span>
-          <span className="text-sm sm:text-base font-bold text-white leading-snug">
-            {skill.name}
-          </span>
+          {/* Kinetic Radial SVG Progress Ring */}
+          <div className="relative w-9 h-9 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center">
+            <svg className="w-9 h-9 sm:w-12 sm:h-12 -rotate-90" viewBox="0 0 44 44">
+              <circle
+                cx="22"
+                cy="22"
+                r={radius}
+                stroke="rgba(255,255,255,0.12)"
+                strokeWidth="3"
+                fill="none"
+              />
+              <circle
+                cx="22"
+                cy="22"
+                r={radius}
+                stroke={`url(#${gradId})`}
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                fill="none"
+                strokeDasharray={circumference}
+                strokeDashoffset={circumference * (1 - displayLevel / 100)}
+                className="transition-[stroke-dashoffset] duration-500 ease-out"
+              />
+              <defs>
+                <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#34D399" />
+                  <stop offset="100%" stopColor="#38BDF8" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span className="absolute text-[9px] sm:text-[11px] font-mono font-bold text-emerald-300 tabular-nums">
+              {displayLevel}%
+            </span>
+          </div>
         </div>
 
-        {/* Kinetic Radial SVG Progress Ring */}
-        <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
-          <svg className="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
-            <circle
-              cx="22"
-              cy="22"
-              r={radius}
-              stroke="rgba(255,255,255,0.12)"
-              strokeWidth="3"
-              fill="none"
-            />
-            <motion.circle
-              cx="22"
-              cy="22"
-              r={radius}
-              stroke={`url(#${gradId})`}
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              fill="none"
-              strokeDasharray={circumference}
-              initial={{ strokeDashoffset: circumference }}
-              whileInView={{ strokeDashoffset: circumference * (1 - displayLevel / 100) }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.9, delay: 0.1 + index * 0.04, ease: [0.16, 1, 0.3, 1] }}
-            />
-            <defs>
-              <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#34D399" />
-                <stop offset="100%" stopColor="#38BDF8" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <span className="absolute text-[11px] font-mono font-bold text-emerald-300 tabular-nums">
-            {displayLevel}%
-          </span>
-        </div>
-      </div>
-
-      {/* Liquid Glass Animated Progress Track */}
-      <div className="relative z-10 w-full h-2 bg-white/10 rounded-full overflow-hidden mb-3 border border-white/10">
-        <motion.div
-          className="h-full bg-gradient-to-r from-emerald-400 via-lime-300 to-cyan-400 rounded-full relative overflow-hidden"
-          initial={{ width: 0 }}
-          whileInView={{ width: `${displayLevel}%` }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.85, delay: 0.1 + index * 0.04, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {/* Animated internal shimmer beam */}
-          <motion.div
-            className="absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-            animate={{ x: ['-40px', '280px'] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: 'linear', delay: index * 0.2 }}
+        {/* Liquid Glass Progress Track */}
+        <div className="relative z-10 w-full h-1.5 sm:h-2 bg-white/10 rounded-full overflow-hidden mb-2 sm:mb-3 border border-white/10">
+          <div
+            className="h-full bg-gradient-to-r from-emerald-400 via-lime-300 to-cyan-400 rounded-full transition-[width] duration-500 ease-out"
+            style={{ width: `${displayLevel}%` }}
           />
-        </motion.div>
-      </div>
+        </div>
 
-      <p className="relative z-10 text-xs text-zinc-300/90 leading-relaxed">
-        {skill.description}
-      </p>
-      </motion.div>
+        <p className="relative z-10 text-[9px] sm:text-xs text-zinc-300/90 leading-snug sm:leading-relaxed">
+          {skill.description}
+        </p>
+      </div>
     </motion.div>
   );
 };
@@ -236,7 +214,7 @@ const GlassSkillCard: React.FC<{ skill: GlassSkillProps; index: number; gammaBoo
 export const HulkSkillsSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [gammaLevel, setGammaLevel] = useState<number>(95);
-  const heroData = PORTFOLIO_DATA.avengers[3]; // The Hulk
+  const heroData = PORTFOLIO_DATA.avengers.find((h) => h.id === 'hulk') || PORTFOLIO_DATA.avengers[4]; // The Hulk
 
   const categories = ['All', 'Frontend', 'Backend', 'Programming', 'Design & SEO', 'AI & Tools'];
 
@@ -248,85 +226,50 @@ export const HulkSkillsSection: React.FC = () => {
   const handleGammaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = Number(e.target.value);
     setGammaLevel(val);
-    if (val > 90) {
-      soundEffects.playHudBeep();
-    }
   };
 
-  // Equalizer bars animated cleanly with gamma level intensity
   const eqBars = [0.55, 0.88, 0.65, 1, 0.72, 0.92, 0.6, 0.85, 0.7, 0.96, 0.68, 0.82];
 
   return (
     <section
       id="skills"
-      className="relative py-24 bg-gradient-to-b from-[#090b10] via-emerald-950/25 to-[#090b10] border-t border-zinc-900 overflow-hidden"
+      className="relative py-14 sm:py-24 bg-gradient-to-b from-[#090b10] via-emerald-950/25 to-[#090b10] border-t border-zinc-900 overflow-hidden"
     >
       {/* Subtle Roaring Hulk PNG Atmospheric Backdrop */}
       <img
         src={hulkCutout}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-12 top-28 w-[380px] sm:w-[480px] opacity-[0.14] mix-blend-screen object-contain"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute -right-12 top-28 w-[260px] sm:w-[440px] opacity-[0.12] mix-blend-screen object-contain"
       />
 
-      {/* Floating Kinetic Gradient Orbs for Real Frosted Glass Refraction */}
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          x: [0, 65, -35, 0],
-          y: [0, -45, 35, 0],
-          scale: [1, 1.12, 0.94, 1],
-        }}
-        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-24 left-[12%] w-[440px] h-[440px] bg-emerald-500/20 rounded-full blur-[110px] pointer-events-none"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          x: [0, -70, 40, 0],
-          y: [0, 50, -30, 0],
-          scale: [1, 0.92, 1.14, 1],
-        }}
-        transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-28 right-[10%] w-[480px] h-[480px] bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          x: [0, 40, -40, 0],
-          y: [0, 30, -35, 0],
-        }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] bg-lime-400/12 rounded-full blur-[100px] pointer-events-none"
-      />
+      {/* Lightweight static radial refraction glows (replaces costly animated blur-[120px] layers) */}
+      <div aria-hidden="true" className="absolute top-20 left-[8%] w-[360px] sm:w-[480px] h-[360px] sm:h-[480px] bg-radial from-emerald-500/16 to-transparent rounded-full pointer-events-none" />
+      <div aria-hidden="true" className="absolute bottom-20 right-[6%] w-[360px] sm:w-[480px] h-[360px] sm:h-[480px] bg-radial from-cyan-500/14 to-transparent rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"
-        >
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-2 sm:gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-xl border border-emerald-400/35 text-xs font-mono text-emerald-300 mb-3 shadow-inner">
-              <Sparkles className="w-3.5 h-3.5 text-lime-300" />
-              <span className="font-bold tracking-wider uppercase">04 // {heroData.name} Protocol</span>
-              <span className="text-zinc-500">·</span>
-              <span className="text-emerald-200 font-semibold">Glass Widget Stack &amp; Motion Tech</span>
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-emerald-400/35 text-[10px] sm:text-xs font-mono text-emerald-300 mb-2 sm:mb-3">
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-lime-300" />
+              <span className="font-bold tracking-wider uppercase">05 // {heroData.name} Protocol</span>
+              <span className="text-zinc-500 hidden sm:inline">·</span>
+              <span className="text-emerald-200 font-semibold hidden sm:inline">Glass Widget Stack</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight text-balance">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight text-balance">
               Glass Widget Arsenal &amp; Gamma Tech Stack
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-zinc-300 max-w-sm">
+          <p className="text-xs sm:text-base text-zinc-300 max-w-sm">
             My core stack across code, AI tools, ads, and databases.
           </p>
-        </motion.div>
+        </div>
 
         {/* Famous Hulk Dialogue Popping Bubble */}
-        <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="mb-5 sm:mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           <ComicDialogueBubble
             character="Bruce Banner · The Incredible Hulk"
             heroEmoji="🧪"
@@ -334,60 +277,39 @@ export const HulkSkillsSection: React.FC = () => {
             subQuote="HULK SMASH COMPUTE! Heavy data processing routines, machine learning classification algorithms, and ultra-scalable backend throughput."
             accentColor="#10B981"
             bgGradient="from-emerald-950/90 via-zinc-950 to-zinc-900"
+            className="!my-1 sm:!my-4"
             onAudioPlay={() => soundEffects.playHudBeep()}
           />
-          <HulkGammaFissure />
+          <div className="hidden sm:block">
+            <HulkGammaFissure />
+          </div>
         </div>
 
         {/* Interactive Bruce Banner into Hulk Transformation Glass Widget */}
         <BruceToHulkTransformation />
 
-        {/* GLASS WIDGET 1: Interactive Gamma Overclock Regulator + Live Equalizer Motion Graphic */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          animate={{ y: [0, -6, 0] }}
-          transition={{
-            opacity: { duration: 0.5 },
-            y: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
-          }}
-          className="relative p-6 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-white/15 mb-10 shadow-[0_22px_54px_-12px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden"
-        >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* GLASS WIDGET 1: Interactive Gamma Overclock Regulator */}
+        <div className="relative p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-white/15 mb-6 sm:mb-10 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.18)] overflow-hidden animate-float-soft-slow">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-bold uppercase">
-                <Sliders className="w-4 h-4 text-lime-300" />
-                <span>Gamma Overclock Glass Widget</span>
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-emerald-300 font-bold uppercase">
+                <Sliders className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-lime-300" />
+                <span>Gamma Overclock Widget</span>
                 <span className="text-zinc-500">·</span>
-                <span className="text-white font-bold tabular-nums">{gammaLevel}% Throughput</span>
+                <span className="text-white font-bold tabular-nums">{gammaLevel}%</span>
               </div>
-              <p className="text-xs text-zinc-300 mt-1">
+              <p className="text-[10px] sm:text-xs text-zinc-300 mt-0.5 sm:mt-1">
                 Slide to tune stack performance metrics.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto">
-              {/* Live Kinetic Audio / Compute Waveform Equalizer */}
-              <div className="flex items-end gap-1 h-9 px-3 py-1.5 rounded-2xl bg-black/30 border border-white/10">
+            <div className="flex items-center gap-3 sm:gap-4 w-full lg:w-auto">
+              <div className="hidden sm:flex items-end gap-1 h-8 px-3 py-1 rounded-2xl bg-black/30 border border-white/10">
                 {eqBars.map((scale, bIdx) => (
-                  <motion.div
+                  <div
                     key={bIdx}
-                    className="w-1.5 rounded-full bg-gradient-to-t from-emerald-500 via-lime-400 to-cyan-300"
-                    animate={{
-                      height: [
-                        `${Math.max(20, Math.round(scale * (gammaLevel * 0.22)))}px`,
-                        `${Math.max(28, Math.round(scale * (gammaLevel * 0.28)))}px`,
-                        `${Math.max(14, Math.round(scale * (gammaLevel * 0.16)))}px`,
-                      ],
-                    }}
-                    transition={{
-                      duration: 1.6 - (gammaLevel / 100) * 0.7,
-                      repeat: Infinity,
-                      repeatType: 'reverse',
-                      delay: bIdx * 0.08,
-                      ease: 'easeInOut',
-                    }}
+                    className="w-1.5 rounded-full bg-gradient-to-t from-emerald-500 via-lime-400 to-cyan-300 transition-[height] duration-300"
+                    style={{ height: `${Math.max(8, Math.round(scale * (gammaLevel * 0.24)))}px` }}
                   />
                 ))}
               </div>
@@ -405,209 +327,118 @@ export const HulkSkillsSection: React.FC = () => {
             </div>
           </div>
 
-          {/* 4 Nested Glass Micro-Metric Widgets */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-white/10">
+          {/* 4 Nested Glass Micro-Metric Widgets side-by-side on mobile too */}
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-3 mt-3.5 sm:mt-6 pt-3 sm:pt-5 border-t border-white/10">
             {[
-              { label: 'RENDER LATENCY', value: gammaLevel > 80 ? '< 0.8s Edge' : '1.2s Standard' },
-              { label: 'TYPE SAFETY', value: '100% Strict TS' },
-              { label: 'ML ACCURACY', value: 'NoviTech Tested' },
-              { label: 'FRAME STABILITY', value: '60 FPS Zero Jitter' },
+              { label: 'LATENCY', value: gammaLevel > 80 ? '<0.8s' : '1.2s' },
+              { label: 'TYPES', value: 'Strict TS' },
+              { label: 'ML', value: 'NoviTech' },
+              { label: 'FPS', value: '60 FPS' },
             ].map((item, mIdx) => (
-              <motion.div
+              <div
                 key={mIdx}
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 3.4 + mIdx * 0.35, repeat: Infinity, ease: 'easeInOut', delay: mIdx * 0.22 }}
-                whileHover={{ scale: 1.04, y: -8 }}
-                className="p-3.5 rounded-2xl bg-white/[0.045] backdrop-blur-xl border border-white/15 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]"
+                className="p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.045] border border-white/15 min-w-0"
               >
-                <span className="text-[10px] font-mono text-zinc-400 block">{item.label}</span>
-                <span className="text-lg sm:text-xl font-bold font-mono text-emerald-300 tabular-nums mt-0.5 block">
+                <span className="text-[7px] sm:text-[10px] font-mono text-zinc-400 block truncate">{item.label}</span>
+                <span className="text-[11px] sm:text-xl font-bold font-mono text-emerald-300 tabular-nums mt-0.5 block truncate">
                   {item.value}
                 </span>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* GLASS WIDGET 2: Tools, Languages & Platforms Motion Bento Grid */}
-        <div className="mb-12">
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                Languages, Tools &amp; Platform Glass Widgets
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
-                Hover widgets for interactive glass light and motion.
-              </p>
-            </div>
+        {/* GLASS WIDGET 2: Tools, Languages & Platforms — 2-Column Side-by-Side on Mobile! */}
+        <div className="mb-8 sm:mb-12">
+          <div className="mb-3.5 sm:mb-5">
+            <h3 className="text-lg sm:text-2xl font-black text-white tracking-tight">
+              Languages, Tools &amp; Platform Glass Widgets
+            </h3>
+            <p className="text-[10px] sm:text-sm text-zinc-400 mt-0.5">
+              Hover widgets for interactive glass light and motion.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:gap-6">
             {TOOL_CLUSTERS.map((cluster, cIdx) => (
-              <motion.div
+              <div
                 key={cluster.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                animate={{ y: [0, -8, 0] }}
-                transition={{
-                  opacity: { duration: 0.45, delay: cIdx * 0.08 },
-                  y: { duration: 4.4 + cIdx * 0.45, repeat: Infinity, ease: 'easeInOut', delay: cIdx * 0.35 },
-                }}
-                whileHover={{ y: -12, scale: 1.015 }}
-                className="relative group p-6 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-white/15 hover:border-emerald-400/50 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.22)] overflow-hidden"
+                className="relative group p-3 sm:p-6 rounded-2xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-white/15 hover:border-emerald-400/50 shadow-[0_16px_36px_-12px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden transition-all duration-300 hover:-translate-y-1.5 animate-float-soft min-w-0"
+                style={{ animationDelay: `${cIdx * 0.4}s` }}
               >
-                {/* Frosted Interior Tint Mesh */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${cluster.accentFrom} ${cluster.accentTo} opacity-45 group-hover:opacity-75 transition-opacity duration-500 pointer-events-none`}
+                  className={`absolute inset-0 bg-gradient-to-br ${cluster.accentFrom} ${cluster.accentTo} opacity-45 group-hover:opacity-70 transition-opacity duration-300 pointer-events-none`}
                 />
 
-                {/* Glass Light Sheen */}
-                <div className="pointer-events-none absolute -inset-full w-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/12 to-transparent -translate-x-full group-hover:translate-x-[350%] transition-transform duration-1000 ease-out" />
-
-                {/* Top Header + Custom Motion Graphic per Cluster */}
-                <div className="relative z-10 flex items-start justify-between gap-4 mb-5">
-                  <div className="flex items-center gap-3">
-                    <motion.div
-                      animate={{ rotate: [0, 4, -4, 0] }}
-                      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                      className="p-3 rounded-2xl bg-white/[0.08] backdrop-blur-xl border border-white/20 shadow-inner"
-                    >
+                <div className="relative z-10 flex items-start justify-between gap-2 mb-3 sm:mb-5">
+                  <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <div className="p-1.5 sm:p-3 rounded-lg sm:rounded-2xl bg-white/[0.08] border border-white/20 shrink-0">
                       {cluster.icon}
-                    </motion.div>
-                    <div>
-                      <h4 className="text-base sm:text-lg font-black text-white">
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-[11px] sm:text-base lg:text-lg font-black text-white leading-tight">
                         {cluster.title}
                       </h4>
-                      <span className="text-xs text-zinc-300 font-mono">
+                      <span className="hidden sm:block text-xs text-zinc-300 font-mono truncate">
                         {cluster.subtitle}
                       </span>
                     </div>
                   </div>
 
-                  {/* Unique Animated Motion Graphic SVG per Widget */}
-                  <div className="w-20 h-11 rounded-xl bg-black/30 border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+                  {/* Animated Motion Graphic SVG (desktop/tablet) */}
+                  <div className="hidden md:flex w-20 h-11 rounded-xl bg-black/30 border border-white/10 items-center justify-center overflow-hidden shrink-0">
                     {cluster.motionType === 'orbit' && (
                       <svg viewBox="0 0 80 44" className="w-full h-full">
                         <ellipse cx="40" cy="22" rx="28" ry="11" fill="none" stroke="rgba(52,211,153,0.4)" strokeWidth="1" />
                         <ellipse cx="40" cy="22" rx="16" ry="15" fill="none" stroke="rgba(56,189,248,0.35)" strokeWidth="1" />
-                        <motion.circle
-                          cx="40"
-                          cy="22"
-                          r="4"
-                          fill="#34D399"
-                          animate={{ scale: [1, 1.35, 1] }}
-                          transition={{ duration: 2.2, repeat: Infinity }}
-                        />
-                        <motion.circle
-                          r="3"
-                          fill="#38BDF8"
-                          animate={{ cx: [12, 40, 68, 40, 12], cy: [22, 11, 22, 33, 22] }}
-                          transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-                        />
+                        <circle cx="40" cy="22" r="4" fill="#34D399" />
+                        <circle cx="68" cy="22" r="3" fill="#38BDF8" />
                       </svg>
                     )}
-
                     {cluster.motionType === 'wave' && (
                       <svg viewBox="0 0 80 44" className="w-full h-full">
-                        <motion.path
-                          d="M4 22 Q 16 8, 28 22 T 52 22 T 76 22"
-                          fill="none"
-                          stroke="#38BDF8"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          initial={{ pathLength: 0.2, pathOffset: 0 }}
-                          animate={{ pathLength: [0.3, 0.9, 0.3], pathOffset: [0, 1] }}
-                          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
-                        />
-                        <motion.path
-                          d="M4 26 Q 18 38, 32 22 T 60 22 T 76 26"
-                          fill="none"
-                          stroke="rgba(163,230,53,0.65)"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          animate={{ opacity: [0.4, 1, 0.4] }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                        />
+                        <path d="M4 22 Q 16 8, 28 22 T 52 22 T 76 22" fill="none" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+                        <path d="M4 26 Q 18 38, 32 22 T 60 22 T 76 26" fill="none" stroke="rgba(163,230,53,0.65)" strokeWidth="1.5" strokeLinecap="round" />
                       </svg>
                     )}
-
                     {cluster.motionType === 'chart' && (
                       <svg viewBox="0 0 80 44" className="w-full h-full">
-                        <motion.path
-                          d="M8 35 L 24 27 L 38 30 L 54 16 L 72 9"
-                          fill="none"
-                          stroke="#A3E635"
-                          strokeWidth="2.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          initial={{ pathLength: 0 }}
-                          whileInView={{ pathLength: 1 }}
-                          transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 1.8 }}
-                        />
-                        <motion.circle
-                          cx="72"
-                          cy="9"
-                          r="3.2"
-                          fill="#A3E635"
-                          animate={{ scale: [1, 1.6, 1], opacity: [0.7, 1, 0.7] }}
-                          transition={{ duration: 1.4, repeat: Infinity }}
-                        />
+                        <path d="M8 35 L 24 27 L 38 30 L 54 16 L 72 9" fill="none" stroke="#A3E635" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                        <circle cx="72" cy="9" r="3.2" fill="#A3E635" />
                       </svg>
                     )}
-
                     {cluster.motionType === 'radar' && (
                       <svg viewBox="0 0 80 44" className="w-full h-full">
                         <circle cx="40" cy="22" r="14" fill="none" stroke="rgba(45,212,191,0.3)" strokeWidth="1" />
-                        <motion.circle
-                          cx="40"
-                          cy="22"
-                          r="6"
-                          fill="none"
-                          stroke="#2DD4BF"
-                          strokeWidth="1.5"
-                          animate={{ r: [4, 18], opacity: [0.9, 0] }}
-                          transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
-                        />
+                        <circle cx="40" cy="22" r="8" fill="none" stroke="#2DD4BF" strokeWidth="1.5" />
                         <circle cx="40" cy="22" r="3" fill="#2DD4BF" />
                       </svg>
                     )}
                   </div>
                 </div>
 
-                {/* Kinetic Frosted Micro-Chips Grid */}
-                <div className="relative z-10 flex flex-wrap gap-2">
-                  {cluster.items.map((tool, tIdx) => (
-                    <motion.div
+                {/* Frosted Micro-Chips Grid (zero per-chip JS animation loops!) */}
+                <div className="relative z-10 flex flex-wrap gap-1 sm:gap-2">
+                  {cluster.items.map((tool) => (
+                    <div
                       key={tool.name}
-                      animate={{ y: [0, -3, 0] }}
-                      transition={{
-                        y: {
-                          duration: 2.8 + (tIdx % 3) * 0.4,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                          delay: tIdx * 0.15,
-                        },
-                      }}
-                      whileHover={{ scale: 1.09, y: -5 }}
-                      whileTap={{ scale: 0.96 }}
                       onMouseEnter={() => soundEffects.playHudBeep()}
-                      className="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] backdrop-blur-lg border border-white/15 hover:border-white/35 shadow-sm flex items-center gap-2 cursor-default transition-colors"
+                      className="px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 hover:border-white/35 flex items-center gap-1 sm:gap-2 cursor-default transition-colors"
                     >
-                      <span className="text-xs font-bold text-white whitespace-nowrap">{tool.name}</span>
-                      <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md border ${cluster.badgeColor} whitespace-nowrap`}>
+                      <span className="text-[9px] sm:text-xs font-bold text-white whitespace-nowrap">{tool.name}</span>
+                      <span className={`hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded-md border ${cluster.badgeColor} whitespace-nowrap`}>
                         {tool.role}
                       </span>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
 
-        {/* GLASS WIDGET 3: Animated Segmented Filter & Core Skill Proficiency Glass Cards */}
-        <div className="flex flex-wrap items-center gap-2 mb-8 p-1.5 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 w-fit">
+        {/* GLASS WIDGET 3: Animated Segmented Filter */}
+        <div className="flex items-center gap-1 sm:gap-2 mb-5 sm:mb-8 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 w-full sm:w-fit overflow-x-auto">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat;
             return (
@@ -617,7 +448,7 @@ export const HulkSkillsSection: React.FC = () => {
                   setSelectedCategory(cat);
                   soundEffects.playHudBeep();
                 }}
-                className={`relative px-4 py-2 text-xs font-mono font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-2.5 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-mono font-semibold rounded-lg sm:rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive ? 'text-white' : 'text-zinc-300 hover:text-white'
                 }`}
               >
@@ -625,7 +456,7 @@ export const HulkSkillsSection: React.FC = () => {
                   <motion.div
                     layoutId="hulkGlassTabHighlight"
                     transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-600/90 to-teal-500/90 border border-emerald-300/40 shadow-md shadow-emerald-950/60"
+                    className="absolute inset-0 rounded-lg sm:rounded-xl bg-gradient-to-r from-emerald-600/90 to-teal-500/90 border border-emerald-300/40"
                   />
                 )}
                 <span className="relative z-10">{cat}</span>
@@ -634,8 +465,8 @@ export const HulkSkillsSection: React.FC = () => {
           })}
         </div>
 
-        {/* Animated Frosted Glass Skill Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Frosted Glass Skill Grid — 2 Columns Side-by-Side on Mobile! */}
+        <motion.div layout className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
           <AnimatePresence mode="popLayout">
             {filteredSkills.map((skill, idx) => (
               <GlassSkillCard
@@ -648,35 +479,20 @@ export const HulkSkillsSection: React.FC = () => {
           </AnimatePresence>
         </motion.div>
 
-        {/* GLASS WIDGET 4: Hardware IoT & Machine Learning Specialization Glass Panel */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          animate={{ y: [0, -6, 0] }}
-          transition={{
-            opacity: { duration: 0.5 },
-            y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
-          }}
-          whileHover={{ y: -9 }}
-          className="mt-10 p-6 sm:p-7 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-emerald-400/25 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.2)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden"
-        >
-          <div className="flex items-start gap-4 relative z-10">
-            <motion.div
-              animate={{ scale: [1, 1.08, 1] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="p-3.5 rounded-2xl bg-emerald-500/15 backdrop-blur-xl border border-emerald-400/35 text-emerald-300"
-            >
-              <Radio className="w-6 h-6" />
-            </motion.div>
-            <div>
-              <span className="text-xs font-mono text-emerald-300 font-bold uppercase">
-                EMBEDDED SYSTEMS &amp; WOMEN SAFETY IOT RESEARCH
+        {/* GLASS WIDGET 4: Hardware IoT Research Panel */}
+        <div className="mt-6 sm:mt-10 p-3.5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-emerald-400/25 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.65)] flex flex-row items-center justify-between gap-3 sm:gap-6 relative overflow-hidden">
+          <div className="flex items-start gap-2.5 sm:gap-4 relative z-10 min-w-0">
+            <div className="p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 shrink-0">
+              <Radio className="w-4 h-4 sm:w-6 sm:h-6" />
+            </div>
+            <div className="min-w-0">
+              <span className="text-[8px] sm:text-xs font-mono text-emerald-300 font-bold uppercase block truncate">
+                EMBEDDED &amp; WOMEN SAFETY IOT
               </span>
-              <h4 className="text-lg font-bold text-white mt-0.5">
-                Microcontroller Hardware Telemetry &amp; Real-Time Alert Engine
+              <h4 className="text-xs sm:text-lg font-bold text-white mt-0.5 leading-tight">
+                ESP8266 Telemetry &amp; Panic Alert Engine
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-300 mt-1 max-w-xl">
+              <p className="hidden sm:block text-xs sm:text-sm text-zinc-300 mt-1 max-w-xl">
                 ESP8266 + GPS safety prototype with instant cloud panic alerts.
               </p>
             </div>
@@ -685,11 +501,12 @@ export const HulkSkillsSection: React.FC = () => {
           <a
             href="#projects"
             onClick={() => soundEffects.playWebThwip()}
-            className="relative z-10 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 text-xs font-black whitespace-nowrap shrink-0 transition-all shadow-lg shadow-emerald-950/60"
+            className="relative z-10 px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 text-[10px] sm:text-xs font-black whitespace-nowrap shrink-0 transition-colors"
           >
-            Inspect IoT Hardware Orbit →
+            <span className="sm:hidden">View IoT →</span>
+            <span className="hidden sm:inline">Inspect IoT Hardware Orbit →</span>
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

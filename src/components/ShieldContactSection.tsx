@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'motion/react';
 import {
   MessageSquare,
@@ -20,6 +20,82 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { soundEffects } from '../utils/audio';
 import { ComicDialogueBubble } from './ComicDialogueBubble';
 import lokiCutout from '../assets/images/loki_cutout.png';
+
+const LokiTransformingQuote: React.FC<{ replayKey: number }> = ({ replayKey }) => {
+  const containerRef = useRef<HTMLSpanElement | null>(null);
+  const [phase, setPhase] = useState<0 | 1 | 2>(0);
+  const [hasEntered, setHasEntered] = useState<boolean>(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setHasEntered(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!hasEntered) return;
+
+    setPhase(0);
+    const strikeTimer = window.setTimeout(() => setPhase(1), 850);
+    const revealTimer = window.setTimeout(() => setPhase(2), 1450);
+
+    return () => {
+      window.clearTimeout(strikeTimer);
+      window.clearTimeout(revealTimer);
+    };
+  }, [hasEntered, replayKey]);
+
+  const isStruck = phase >= 1;
+  const showDeveloper = phase >= 2;
+
+  return (
+    <span ref={containerRef} className="inline">
+      I KNOW WHAT KIND OF{' '}
+      <span className="relative inline-block whitespace-nowrap align-baseline">
+        <span
+          className={`transition-colors duration-500 ${
+            isStruck ? 'text-zinc-500' : 'text-white'
+          }`}
+        >
+          GOD
+        </span>
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute left-[-3px] right-[-3px] top-1/2 h-[3px] sm:h-[4px] -translate-y-1/2 rounded-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 origin-left transition-transform duration-500 ease-out shadow-[0_0_10px_rgba(245,158,11,0.75)] ${
+            isStruck ? 'scale-x-100' : 'scale-x-0'
+          }`}
+        />
+      </span>
+      <span
+        className={`inline-block overflow-hidden whitespace-nowrap align-bottom transition-[max-width,opacity,transform,margin] duration-500 ease-out ${
+          showDeveloper
+            ? 'max-w-[320px] opacity-100 translate-y-0 ml-2'
+            : 'max-w-0 opacity-0 translate-y-1 ml-0'
+        }`}
+      >
+        <span className="bg-gradient-to-r from-emerald-300 via-amber-300 to-emerald-400 bg-clip-text text-transparent">
+          DEVELOPER
+        </span>
+      </span>{' '}
+      I NEED TO BE — FOR YOU, FOR ALL OF US.
+    </span>
+  );
+};
 
 interface TimelineStrand {
   id: string;
@@ -51,13 +127,22 @@ const LOKI_TIMELINE_STRANDS: TimelineStrand[] = [
     side: 'left',
   },
   {
+    id: 'spider-man',
+    hero: 'Spider-Man · Projects',
+    section: 'Live Orbit',
+    summary: 'VY Enterprises, Artika Creations, HabitFlow & Safety IoT',
+    color: '#EF4444',
+    sectionId: 'projects',
+    side: 'left',
+  },
+  {
     id: 'thor',
     hero: 'Thor · Growth',
     section: 'Digital Marketing',
     summary: 'Logos, Meta/Google Ads, SEO, AEO, GEO & Meesho/Justdial',
     color: '#F59E0B',
     sectionId: 'marketing',
-    side: 'left',
+    side: 'right',
   },
   {
     id: 'hulk',
@@ -75,15 +160,6 @@ const LOKI_TIMELINE_STRANDS: TimelineStrand[] = [
     summary: 'Targeted starter to complete brand execution bundles',
     color: '#A855F7',
     sectionId: 'services',
-    side: 'right',
-  },
-  {
-    id: 'spider-man',
-    hero: 'Spider-Man · Projects',
-    section: 'Live Orbit',
-    summary: 'VY Enterprises, Artika Creations, HabitFlow & Safety IoT',
-    color: '#EF4444',
-    sectionId: 'projects',
     side: 'right',
   },
 ];
@@ -117,100 +193,78 @@ export const ShieldContactSection: React.FC = () => {
     setShowCvModal(true);
   };
 
+  const [quoteReplayKey, setQuoteReplayKey] = useState<number>(0);
+  const handleReplayQuote = useCallback(() => {
+    soundEffects.playAssembleFanfare();
+    setQuoteReplayKey((k) => k + 1);
+  }, []);
+
   const activeStrandObj = LOKI_TIMELINE_STRANDS.find((s) => s.id === focusedStrand) || null;
 
   return (
     <section
       id="contact"
-      className="relative py-24 bg-gradient-to-b from-[#090b10] via-emerald-950/30 to-black border-t border-emerald-900/40 overflow-hidden"
+      className="relative py-14 sm:py-24 bg-gradient-to-b from-[#090b10] via-emerald-950/30 to-black border-t border-emerald-900/40 overflow-hidden"
     >
-      {/* Floating Loki Emerald & TVA Gold Sacred Orbs for Frosted Glass Refraction */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: [0, 50, -30, 0], y: [0, -35, 25, 0], scale: [1, 1.12, 0.95, 1] }}
-        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-16 left-[12%] w-[460px] h-[460px] bg-emerald-500/18 rounded-full blur-[120px] pointer-events-none"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: [0, -55, 35, 0], y: [0, 40, -30, 0], scale: [1, 0.92, 1.1, 1] }}
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-10 right-[10%] w-[440px] h-[440px] bg-amber-400/14 rounded-full blur-[120px] pointer-events-none"
-      />
+      {/* Static lightweight Loki emerald & gold ambient glows */}
+      <div aria-hidden="true" className="absolute top-16 left-[8%] w-[320px] sm:w-[460px] h-[320px] sm:h-[460px] bg-radial from-emerald-500/16 to-transparent rounded-full pointer-events-none" />
+      <div aria-hidden="true" className="absolute bottom-10 right-[8%] w-[320px] sm:w-[440px] h-[320px] sm:h-[440px] bg-radial from-amber-400/12 to-transparent rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-10"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-xl border border-emerald-400/40 text-xs font-mono text-emerald-300 mb-3 shadow-inner">
-            <Crown className="w-3.5 h-3.5 text-amber-400" />
-            <span className="font-bold tracking-wider uppercase">07 // LOKI PROTOCOL · TIMELINE CONVERGENCE HUB</span>
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-emerald-400/40 text-[9px] sm:text-xs font-mono text-emerald-300 mb-2 sm:mb-3">
+            <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400" />
+            <span className="font-bold tracking-wider uppercase">07 // LOKI PROTOCOL · CONVERGENCE HUB</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight text-balance">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight text-balance">
             All Timelines Gather Here.{' '}
             <span className="bg-gradient-to-r from-emerald-300 via-amber-300 to-emerald-400 bg-clip-text text-transparent">
               Let&apos;s Weave Your Next Story.
             </span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-zinc-300">
+          <p className="mt-2 sm:mt-3 text-xs sm:text-base text-zinc-300">
             Web development, digital marketing, and AI skills — united in one direct line to Cillian Murply.
           </p>
-        </motion.div>
+        </div>
 
         {/* Loki Famous Popping Dialogue */}
         <div className="max-w-3xl mx-auto mb-10 flex justify-center">
           <ComicDialogueBubble
             character="Loki · God of Stories"
             heroEmoji="👑"
-            primaryQuote="I KNOW WHAT KIND OF GOD I NEED TO BE — FOR YOU, FOR ALL OF US."
+            primaryQuote="I KNOW WHAT KIND OF DEVELOPER I NEED TO BE — FOR YOU, FOR ALL OF US."
+            quoteNode={<LokiTransformingQuote replayKey={quoteReplayKey} />}
             subQuote="Gathering every strand — Iron Man engineering, Cap discipline, Natasha growth, Hulk tech, Hawkeye focus, and Spider-Man craft — woven into one thriving collaboration."
             accentColor="#10B981"
             bgGradient="from-emerald-950/90 via-zinc-950 to-amber-950/50"
-            onAudioPlay={() => soundEffects.playAssembleFanfare()}
+            onAudioPlay={handleReplayQuote}
           />
         </div>
 
         {/* FLOATING GLASS LOOM WIDGET: Loki Gathers & Combines All 6 Avenger Timeline Lines */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          animate={{ y: [0, -6, 0] }}
-          transition={{
-            opacity: { duration: 0.5 },
-            y: { duration: 5.4, repeat: Infinity, ease: 'easeInOut' },
-          }}
-          className="relative mb-12 p-5 sm:p-7 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-emerald-400/25 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden"
-        >
-          {/* Ambient golden-green convergence halo inside glass */}
+        <div className="relative mb-8 sm:mb-12 p-3 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-emerald-400/25 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.18)] overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/8 via-amber-400/8 to-emerald-500/8 pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
-              <GitMerge className="w-4 h-4 text-amber-300" />
-              <span>Yggdrasil Timeline Loom · Combining All 6 Portfolio Lines</span>
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 mb-3 sm:mb-5">
+            <div className="flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
+              <GitMerge className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
+              <span>Yggdrasil Timeline Loom · All 6 Lines</span>
             </div>
-            <span className="text-[11px] font-mono text-amber-300/90">
-              {activeStrandObj ? `${activeStrandObj.hero}: ${activeStrandObj.summary}` : 'Hover any strand to jump'}
+            <span className="text-[9px] sm:text-[11px] font-mono text-amber-300/90 truncate">
+              {activeStrandObj ? `${activeStrandObj.hero}: ${activeStrandObj.summary}` : 'Tap any strand to jump'}
             </span>
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div className="relative z-10 grid grid-cols-12 gap-1.5 sm:gap-4 items-center">
             {/* Left 3 Timeline Strands */}
-            <div className="lg:col-span-4 space-y-2.5">
-              {LOKI_TIMELINE_STRANDS.filter((s) => s.side === 'left').map((strand, idx) => {
+            <div className="col-span-4 space-y-1.5 sm:space-y-2.5">
+              {LOKI_TIMELINE_STRANDS.filter((s) => s.side === 'left').map((strand) => {
                 const isActive = focusedStrand === strand.id;
                 return (
-                  <motion.button
+                  <button
                     key={strand.id}
                     type="button"
-                    animate={{ y: [0, -3.5, 0] }}
-                    transition={{ duration: 3.5 + idx * 0.4, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.25 }}
                     onMouseEnter={() => {
                       setFocusedStrand(strand.id);
                       soundEffects.playHudBeep();
@@ -219,27 +273,27 @@ export const ShieldContactSection: React.FC = () => {
                     onClick={() => {
                       document.getElementById(strand.sectionId)?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-2xl backdrop-blur-xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                    className={`w-full text-left px-2 sm:px-3.5 py-1.5 sm:py-2.5 rounded-lg sm:rounded-2xl border transition-colors flex items-center justify-between gap-1 sm:gap-3 cursor-pointer ${
                       isActive
-                        ? 'bg-white/[0.12] border-amber-300/60 shadow-lg'
+                        ? 'bg-white/[0.12] border-amber-300/60'
                         : 'bg-white/[0.04] border-white/10 hover:border-emerald-400/40'
                     }`}
                   >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: strand.color, boxShadow: `0 0 10px ${strand.color}` }} />
-                        <span className="text-xs font-bold text-white">{strand.hero}</span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        <span className="w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 rounded-full shrink-0" style={{ backgroundColor: strand.color }} />
+                        <span className="text-[8px] sm:text-xs font-bold text-white truncate">{strand.hero}</span>
                       </div>
-                      <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-1">{strand.summary}</p>
+                      <p className="hidden sm:block text-[11px] text-zinc-400 mt-0.5 line-clamp-1">{strand.summary}</p>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-300 shrink-0">{strand.section}</span>
-                  </motion.button>
+                    <span className="hidden md:inline text-[10px] font-mono text-emerald-300 shrink-0">{strand.section}</span>
+                  </button>
                 );
               })}
             </div>
 
             {/* Center Loki God of Stories PNG Gathering ALL 6 Portfolio Power Lines */}
-            <div className="lg:col-span-4 relative h-52 sm:h-56 flex items-center justify-center">
+            <div className="col-span-4 relative h-32 sm:h-56 flex items-center justify-center">
               <svg viewBox="0 0 320 200" className="w-full h-full overflow-visible">
                 <defs>
                   <radialGradient id="lokiCoreGlow" cx="50%" cy="50%" r="50%">
@@ -305,16 +359,16 @@ export const ShieldContactSection: React.FC = () => {
               </svg>
 
               {/* Loki PNG Cutout holding & uniting all 6 power strands! */}
-              <motion.img
+              <img
                 src={lokiCutout}
                 alt="Loki uniting all portfolio section timelines"
-                animate={{ scale: [1, 1.04, 1] }}
-                transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute inset-0 m-auto w-56 sm:w-64 h-40 sm:h-44 object-contain drop-shadow-[0_0_28px_rgba(16,185,129,0.75)] pointer-events-none select-none"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 m-auto w-28 sm:w-56 lg:w-64 h-24 sm:h-40 lg:h-44 object-contain pointer-events-none select-none animate-float-soft-slow"
               />
 
               {/* Subtle bottom label badge */}
-              <div className="absolute -bottom-1 flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-zinc-950/85 border border-emerald-400/40 pointer-events-none">
+              <div className="hidden sm:flex absolute -bottom-1 items-center gap-1.5 px-3 py-0.5 rounded-full bg-zinc-950/85 border border-emerald-400/40 pointer-events-none">
                 <Crown className="w-3 h-3 text-amber-300" />
                 <span className="text-[9px] font-mono font-black tracking-widest text-emerald-200 uppercase">
                   ALL 6 POWERS UNITED
@@ -323,15 +377,13 @@ export const ShieldContactSection: React.FC = () => {
             </div>
 
             {/* Right 3 Timeline Strands */}
-            <div className="lg:col-span-4 space-y-2.5">
-              {LOKI_TIMELINE_STRANDS.filter((s) => s.side === 'right').map((strand, idx) => {
+            <div className="col-span-4 space-y-1.5 sm:space-y-2.5">
+              {LOKI_TIMELINE_STRANDS.filter((s) => s.side === 'right').map((strand) => {
                 const isActive = focusedStrand === strand.id;
                 return (
-                  <motion.button
+                  <button
                     key={strand.id}
                     type="button"
-                    animate={{ y: [0, -3.5, 0] }}
-                    transition={{ duration: 3.6 + idx * 0.4, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.3 + 0.15 }}
                     onMouseEnter={() => {
                       setFocusedStrand(strand.id);
                       soundEffects.playHudBeep();
@@ -340,178 +392,148 @@ export const ShieldContactSection: React.FC = () => {
                     onClick={() => {
                       document.getElementById(strand.sectionId)?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-2xl backdrop-blur-xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                    className={`w-full text-left px-2 sm:px-3.5 py-1.5 sm:py-2.5 rounded-lg sm:rounded-2xl border transition-colors flex items-center justify-between gap-1 sm:gap-3 cursor-pointer ${
                       isActive
-                        ? 'bg-white/[0.12] border-amber-300/60 shadow-lg'
+                        ? 'bg-white/[0.12] border-amber-300/60'
                         : 'bg-white/[0.04] border-white/10 hover:border-emerald-400/40'
                     }`}
                   >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: strand.color, boxShadow: `0 0 10px ${strand.color}` }} />
-                        <span className="text-xs font-bold text-white">{strand.hero}</span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        <span className="w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 rounded-full shrink-0" style={{ backgroundColor: strand.color }} />
+                        <span className="text-[8px] sm:text-xs font-bold text-white truncate">{strand.hero}</span>
                       </div>
-                      <p className="text-[11px] text-zinc-400 mt-0.5 line-clamp-1">{strand.summary}</p>
+                      <p className="hidden sm:block text-[11px] text-zinc-400 mt-0.5 line-clamp-1">{strand.summary}</p>
                     </div>
-                    <span className="text-[10px] font-mono text-amber-300 shrink-0">{strand.section}</span>
-                  </motion.button>
+                    <span className="hidden md:inline text-[10px] font-mono text-amber-300 shrink-0">{strand.section}</span>
+                  </button>
                 );
               })}
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* 2-Column Split: Floating Glass Contact Widgets Left + Floating Glass Dispatch Form Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column: Floating Frosted Glass Detail Widgets */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+        {/* 2-Column Split: Side-by-Side Contact Widgets Left + Dispatch Form Right on Mobile & Desktop */}
+        <div className="grid grid-cols-12 gap-2.5 sm:gap-6 lg:gap-8 items-stretch">
+          {/* Left Column: Glass Detail Widgets */}
+          <div className="col-span-5 flex flex-col justify-between gap-2 sm:gap-4 min-w-0">
             {/* Widget 1: WhatsApp Instant Thread */}
-            <motion.a
+            <a
               href="https://wa.me/917397732494"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => soundEffects.playArrowLock()}
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 4.0, repeat: Infinity, ease: 'easeInOut' }}
-              whileHover={{ y: -9, scale: 1.015 }}
-              className="group relative flex items-start gap-4 p-5 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-emerald-400/25 hover:border-emerald-300/60 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden transition-colors"
+              className="group relative flex items-start gap-2 sm:gap-4 p-2.5 sm:p-5 rounded-xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-emerald-400/25 hover:border-emerald-300/60 overflow-hidden transition-colors"
             >
-              <div className="pointer-events-none absolute -inset-full w-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-[350%] transition-transform duration-1000 ease-out" />
-              <div className="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 shrink-0">
-                <MessageSquare className="w-5 h-5" />
+              <div className="p-1.5 sm:p-3 rounded-lg sm:rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 shrink-0">
+                <MessageSquare className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <div className="relative z-10">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-white">WhatsApp Sacred Thread</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 uppercase font-bold">
+              <div className="relative z-10 min-w-0">
+                <div className="flex items-center gap-1 sm:gap-2">
+                  <span className="text-[10px] sm:text-xs font-bold text-white truncate">WhatsApp</span>
+                  <span className="hidden sm:inline text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 uppercase font-bold">
                     Fastest
                   </span>
                 </div>
-                <div className="text-sm sm:text-base font-mono font-bold text-white mt-1">+91 73977 32494</div>
-                <div className="text-[11px] text-zinc-300 mt-0.5">Instant project &amp; job inquiry response</div>
+                <div className="text-[9px] sm:text-base font-mono font-bold text-white mt-0.5 sm:mt-1 truncate">+91 73977 32494</div>
+                <div className="hidden sm:block text-[11px] text-zinc-300 mt-0.5">Instant project &amp; job inquiry response</div>
               </div>
-            </motion.a>
+            </a>
 
             {/* Widget 2: Email Convergence Thread */}
-            <motion.a
+            <a
               href="mailto:ratthikaratthika55@gmail.com"
               onClick={() => soundEffects.playHudBeep()}
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-              whileHover={{ y: -9, scale: 1.015 }}
-              className="group relative flex items-start gap-4 p-5 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-amber-400/20 hover:border-amber-300/60 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden transition-colors"
+              className="group relative flex items-start gap-2 sm:gap-4 p-2.5 sm:p-5 rounded-xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-amber-400/20 hover:border-amber-300/60 overflow-hidden transition-colors"
             >
-              <div className="pointer-events-none absolute -inset-full w-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-[350%] transition-transform duration-1000 ease-out" />
-              <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-amber-300 shrink-0">
-                <Mail className="w-5 h-5" />
+              <div className="p-1.5 sm:p-3 rounded-lg sm:rounded-2xl bg-amber-500/15 border border-amber-400/35 text-amber-300 shrink-0">
+                <Mail className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
               <div className="relative z-10 min-w-0">
-                <span className="text-xs font-bold text-white block">Email Timeline Dispatch</span>
-                <div className="text-sm font-mono font-semibold text-amber-200 mt-1 truncate">
+                <span className="text-[10px] sm:text-xs font-bold text-white block">Email</span>
+                <div className="text-[9px] sm:text-sm font-mono font-semibold text-amber-200 mt-0.5 sm:mt-1 truncate">
                   ratthikaratthika55@gmail.com
                 </div>
-                <div className="text-[11px] text-zinc-300 mt-0.5">Direct inbox · 24hr response SLA</div>
+                <div className="hidden sm:block text-[11px] text-zinc-300 mt-0.5">Direct inbox · 24hr response SLA</div>
               </div>
-            </motion.a>
+            </a>
 
             {/* Widgets 3 & 4: Voice & Location Glass Mini-Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4.1, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="p-4 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-white/15 shadow-[0_16px_36px_-10px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)]"
-              >
-                <div className="p-2.5 w-fit rounded-xl bg-white/[0.07] border border-white/15 text-emerald-300 mb-3">
-                  <Phone className="w-4 h-4" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4">
+              <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-white/15">
+                <div className="p-1.5 sm:p-2.5 w-fit rounded-lg sm:rounded-xl bg-white/[0.07] border border-white/15 text-emerald-300 mb-1.5 sm:mb-3">
+                  <Phone className="w-3 h-3 sm:w-4 sm:h-4" />
                 </div>
-                <span className="text-xs font-bold text-white block">Direct Voice</span>
-                <div className="text-xs font-mono text-zinc-200 mt-1">+91 7397732494</div>
-                <div className="text-[10px] text-zinc-400 mt-0.5">Mon–Sat · 9AM–8PM IST</div>
-              </motion.div>
+                <span className="text-[10px] sm:text-xs font-bold text-white block">Voice</span>
+                <div className="text-[9px] sm:text-xs font-mono text-zinc-200 mt-0.5 truncate">+91 7397732494</div>
+                <div className="hidden sm:block text-[10px] text-zinc-400 mt-0.5">Mon–Sat · 9AM–8PM IST</div>
+              </div>
 
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="p-4 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-white/15 shadow-[0_16px_36px_-10px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)]"
-              >
-                <div className="p-2.5 w-fit rounded-xl bg-white/[0.07] border border-white/15 text-amber-300 mb-3">
-                  <MapPin className="w-4 h-4" />
+              <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-white/15">
+                <div className="p-1.5 sm:p-2.5 w-fit rounded-lg sm:rounded-xl bg-white/[0.07] border border-white/15 text-amber-300 mb-1.5 sm:mb-3">
+                  <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
                 </div>
-                <span className="text-xs font-bold text-white block">Origin Realm</span>
-                <div className="text-xs text-zinc-200 mt-1">Neyveli, Tamil Nadu</div>
-                <div className="text-[10px] text-zinc-400 mt-0.5">Remote &amp; Real-Time Ready</div>
-              </motion.div>
+                <span className="text-[10px] sm:text-xs font-bold text-white block">Location</span>
+                <div className="text-[9px] sm:text-xs text-zinc-200 mt-0.5 truncate">Neyveli, TN</div>
+                <div className="hidden sm:block text-[10px] text-zinc-400 mt-0.5">Remote &amp; Real-Time Ready</div>
+              </div>
             </div>
 
             {/* Widget 5: Social Nexus & CV Glass Card */}
-            <motion.div
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 4.7, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-              whileHover={{ y: -8 }}
-              className="p-5 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-white/15 shadow-[0_18px_42px_-12px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.2)]"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono text-emerald-300 uppercase font-bold tracking-wider">
+            <div className="p-2.5 sm:p-5 rounded-xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-white/15">
+              <div className="flex items-center justify-between gap-1 mb-2 sm:mb-4">
+                <span className="hidden sm:inline text-xs font-mono text-emerald-300 uppercase font-bold tracking-wider">
                   Social Nexus Portals
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <a
                     href="https://github.com/rathiselva29"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-emerald-500/20 border border-white/15 hover:border-emerald-400/50 text-zinc-200 hover:text-white transition-all"
+                    className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-white/[0.06] hover:bg-emerald-500/20 border border-white/15 text-zinc-200 hover:text-white transition-colors"
                     title="GitHub"
                   >
-                    <Github className="w-4 h-4" />
+                    <Github className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
                   <a
                     href="https://linkedin.com/in/ratthika-s29"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-emerald-500/20 border border-white/15 hover:border-emerald-400/50 text-zinc-200 hover:text-white transition-all"
+                    className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-white/[0.06] hover:bg-emerald-500/20 border border-white/15 text-zinc-200 hover:text-white transition-colors"
                     title="LinkedIn"
                   >
-                    <Linkedin className="w-4 h-4" />
+                    <Linkedin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
                   <a
                     href="https://instagram.com/rathii__selva"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-amber-500/20 border border-white/15 hover:border-amber-400/50 text-zinc-200 hover:text-white transition-all"
+                    className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-white/[0.06] hover:bg-amber-500/20 border border-white/15 text-zinc-200 hover:text-white transition-colors"
                     title="Instagram"
                   >
-                    <Instagram className="w-4 h-4" />
+                    <Instagram className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
                 </div>
               </div>
 
               <button
                 onClick={handleOpenCvModal}
-                className="w-full py-3 rounded-2xl bg-white/[0.07] hover:bg-emerald-500/20 text-white border border-emerald-400/30 hover:border-amber-300/60 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-2 sm:py-3 rounded-lg sm:rounded-2xl bg-white/[0.07] hover:bg-emerald-500/20 text-white border border-emerald-400/30 font-bold text-[9px] sm:text-xs flex items-center justify-center gap-1 sm:gap-2 transition-colors cursor-pointer"
               >
-                <FileText className="w-4 h-4 text-amber-300" />
-                <span>View &amp; Print Official CV Summary</span>
+                <FileText className="w-3 h-3 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
+                <span className="sm:hidden">View CV</span>
+                <span className="hidden sm:inline">View &amp; Print Official CV Summary</span>
               </button>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Right Column: Interactive Loki Convergence Form Floating Glass Widget */}
-          <motion.div
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 5.0, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-emerald-400/25 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.22)] flex flex-col justify-between relative overflow-hidden"
-          >
-            {/* Subtle internal Loki emerald-gold shimmer mesh */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-emerald-400/12 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
-
+          {/* Right Column: Interactive Loki Convergence Form */}
+          <div className="col-span-7 p-3 sm:p-8 rounded-xl sm:rounded-3xl bg-white/[0.048] backdrop-blur-md border border-emerald-400/25 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.2)] flex flex-col justify-between relative overflow-hidden min-w-0">
             <div className="relative z-10">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3.5 border-b border-white/10">
-                <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
-                  <Sparkles className="w-4 h-4 text-amber-300" />
-                  <span>WEAVE YOUR PROJECT BRIEF</span>
+              <div className="flex flex-wrap items-center justify-between gap-1 mb-3 sm:mb-6 pb-2 sm:pb-3.5 border-b border-white/10">
+                <div className="flex items-center gap-1.5 text-[9px] sm:text-xs font-mono text-emerald-300 font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
+                  <span>WEAVE BRIEF</span>
                 </div>
                 <span className="text-[11px] font-mono text-amber-300/90 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10">
                   ALL TIMELINES · SECURE DISPATCH
@@ -638,11 +660,11 @@ export const ShieldContactSection: React.FC = () => {
               )}
             </div>
 
-            <div className="relative z-10 mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400 font-mono">
-              <span>👑 LOKI LOOM NEXUS · ALL TIMELINES COMBINED</span>
-              <span>NEYVELI · GLOBAL REMOTE</span>
+            <div className="relative z-10 mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-white/10 flex items-center justify-between text-[8px] sm:text-[11px] text-zinc-400 font-mono">
+              <span className="truncate">👑 LOKI LOOM NEXUS</span>
+              <span className="hidden sm:inline">NEYVELI · GLOBAL REMOTE</span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 

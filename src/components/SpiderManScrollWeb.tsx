@@ -108,7 +108,7 @@ export const SpiderManScrollWeb: React.FC = () => {
     const sy = window.scrollY;
 
     const candidates = Array.from(
-      document.querySelectorAll('section h2, section h3, section .rounded-3xl, section .rounded-2xl')
+      document.querySelectorAll('section h2, section h3')
     ) as HTMLElement[];
 
     // Shoot long toward the leading edge of scroll direction
@@ -116,9 +116,10 @@ export const SpiderManScrollWeb: React.FC = () => {
     let bestEl: HTMLElement | null = null;
     let bestScore = Infinity;
 
-    for (const el of candidates) {
+    for (let i = 0; i < candidates.length; i++) {
+      const el = candidates[i];
       const rect = el.getBoundingClientRect();
-      if (rect.width < 120 || rect.height < 28) continue;
+      if (rect.width < 80 || rect.height < 18) continue;
       if (rect.bottom < 70 || rect.top > vh - 70) continue;
       const d = Math.abs(rect.top - idealScreenY);
       if (d < bestScore) {
@@ -455,7 +456,7 @@ export const SpiderManScrollWeb: React.FC = () => {
           stroke="rgba(56, 189, 248, 0.55)"
           strokeWidth="4.6"
           strokeLinecap="round"
-          filter="url(#spideyLongWebGlow)"
+          filter={viewSize.w >= 768 ? 'url(#spideyLongWebGlow)' : undefined}
         />
 
         {/* Crisp taut white shooting web strand */}
@@ -475,7 +476,7 @@ export const SpiderManScrollWeb: React.FC = () => {
           <line x1="-18" y1="-8" x2="18" y2="8" stroke="rgba(255,255,255,0.88)" strokeWidth="1.2" />
           <line x1="-10" y1="17" x2="10" y2="-17" stroke="rgba(255,255,255,0.88)" strokeWidth="1.2" />
           <line x1="-15" y1="12" x2="15" y2="-12" stroke="rgba(255,255,255,0.75)" strokeWidth="1" />
-          <circle cx="0" cy="0" r="4" fill="#FFFFFF" filter="url(#spideyLongWebGlow)" />
+          <circle cx="0" cy="0" r="4" fill="#FFFFFF" />
         </g>
 
         {/* Compact THWIP label */}
@@ -488,7 +489,7 @@ export const SpiderManScrollWeb: React.FC = () => {
 
         {/* Direction-matched Spider-Man pose sprite swinging along the web */}
         <g ref={spideyGroupRef} transform="translate(-200, -200)">
-          <g ref={spideyFlipRef} filter="url(#spideySpriteShadow)">
+          <g ref={spideyFlipRef} filter={viewSize.w >= 768 ? 'url(#spideySpriteShadow)' : undefined}>
             <image
               href={activePose.src}
               x={-activePose.w / 2}

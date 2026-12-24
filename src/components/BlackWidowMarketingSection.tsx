@@ -10,7 +10,7 @@ import thorThunderPng from '../assets/images/thor_thunder_png.png';
 export const BlackWidowMarketingSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'marketing' | 'webdev' | 'tools'>('all');
   const [thunderPulse, setThunderPulse] = useState<number>(0);
-  const heroData = PORTFOLIO_DATA.avengers[2]; // Thor (replacing Black Widow theme)
+  const heroData = PORTFOLIO_DATA.avengers.find((h) => h.id === 'thor') || PORTFOLIO_DATA.avengers[3]; // Thor
 
   const services = [
     {
@@ -99,19 +99,21 @@ export const BlackWidowMarketingSection: React.FC = () => {
   return (
     <section
       id="marketing"
-      className="relative py-24 bg-gradient-to-b from-[#090b10] via-amber-950/20 to-[#090b10] border-t border-amber-500/20 overflow-hidden"
+      className="relative py-14 sm:py-24 bg-gradient-to-b from-[#090b10] via-amber-950/20 to-[#090b10] border-t border-amber-500/20 overflow-hidden"
     >
-      {/* Thor Odin-Force PNG Background Layer (3rd attached image) */}
+      {/* Thor Odin-Force PNG Background Layer */}
       <img
         src={thorOdinPng}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-10 sm:right-4 top-8 w-[330px] sm:w-[460px] opacity-[0.22] mix-blend-screen object-contain"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none select-none absolute -right-10 sm:right-4 top-8 w-[240px] sm:w-[440px] opacity-[0.18] mix-blend-screen object-contain"
       />
 
-      {/* Ambient Odin-Force Lightning Glow */}
-      <div className="absolute top-1/3 left-1/4 w-[520px] h-[520px] bg-amber-500/12 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-[420px] h-[420px] bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Static lightweight Odin-Force ambient glows */}
+      <div className="absolute top-1/3 left-1/4 w-[320px] sm:w-[520px] h-[320px] sm:h-[520px] bg-radial from-amber-500/12 to-transparent rounded-full pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-[280px] sm:w-[420px] h-[280px] sm:h-[420px] bg-radial from-cyan-400/10 to-transparent rounded-full pointer-events-none" />
 
       {/* Interactive Lightning Flash Overlay */}
       {thunderPulse > 0 && (
@@ -125,17 +127,17 @@ export const BlackWidowMarketingSection: React.FC = () => {
         />
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-3 sm:gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/50 border border-amber-500/45 text-xs font-mono text-amber-300 mb-3">
-              <Zap className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-              <span className="font-bold tracking-wider uppercase">03 // {heroData.name} Protocol</span>
-              <span className="text-zinc-500">·</span>
-              <span className="text-amber-200 font-semibold">Digital Marketing &amp; Web Development</span>
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-amber-950/50 border border-amber-500/45 text-[10px] sm:text-xs font-mono text-amber-300 mb-2 sm:mb-3">
+              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 animate-pulse" />
+              <span className="font-bold tracking-wider uppercase">04 // {heroData.name} Protocol</span>
+              <span className="text-zinc-500 hidden sm:inline">·</span>
+              <span className="text-amber-200 font-semibold hidden sm:inline">Digital Marketing &amp; Web Development</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
               Digital Marketing &amp; Modern Web Development
             </h2>
           </div>
@@ -174,11 +176,13 @@ export const BlackWidowMarketingSection: React.FC = () => {
           className="relative mb-10 rounded-3xl bg-zinc-950/80 border border-amber-400/35 overflow-hidden cursor-pointer shadow-[0_20px_50px_-14px_rgba(245,158,11,0.28)] group"
           title="Click to summon Odin-Force Thunder!"
         >
-          <div className="relative h-48 sm:h-60 w-full flex items-center justify-center overflow-hidden">
+          <div className="relative h-36 sm:h-56 w-full flex items-center justify-center overflow-hidden">
             <img
               src={thorThunderPng}
               alt="Thor God of Thunder"
-              className="w-full h-full object-contain sm:object-cover object-center mix-blend-screen scale-105 group-hover:scale-110 transition-transform duration-700"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-contain sm:object-cover object-center mix-blend-screen scale-105 group-hover:scale-110 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/90 via-transparent to-zinc-950/90" />
 
@@ -238,76 +242,76 @@ export const BlackWidowMarketingSection: React.FC = () => {
           ))}
         </div>
 
-        {/* 6 High-Impact Main Points Grid (All user content preserved!) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {/* 6 High-Impact Main Points Grid — 2 Columns Side-by-Side on Mobile! */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6 mb-8 sm:mb-12">
           {filteredServices.map((srv, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-zinc-950/85 backdrop-blur-xl border border-zinc-800 hover:border-amber-400/60 transition-all hover:scale-[1.015] flex flex-col justify-between shadow-xl"
+              className="p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-zinc-950/88 backdrop-blur-md border border-zinc-800 hover:border-amber-400/60 transition-colors flex flex-col justify-between shadow-xl min-w-0"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30">
+                <div className="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-4">
+                  <div className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-amber-500/10 border border-amber-400/30 shrink-0">
                     {srv.icon}
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950/70 text-amber-300 border border-amber-500/40 font-bold">
+                  <span className="text-[8px] sm:text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-950/70 text-amber-300 border border-amber-500/40 font-bold truncate">
                     {srv.badge}
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-white mb-3">
+                <h3 className="text-xs sm:text-base font-bold text-white mb-2 sm:mb-3 leading-snug">
                   {srv.title}
                 </h3>
 
-                <ul className="space-y-2 text-xs text-zinc-300">
+                <ul className="space-y-1.5 sm:space-y-2 text-[10px] sm:text-xs text-zinc-300 leading-tight sm:leading-normal">
                   {srv.points.map((pt, pIdx) => (
-                    <li key={pIdx} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <li key={pIdx} className="flex items-start gap-1.5 sm:gap-2">
+                      <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0 mt-0.5" />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                <span>VERIFIED DELIVERABLE</span>
-                <span className="text-amber-300 font-bold">READY TO DEPLOY</span>
+              <div className="pt-2.5 sm:pt-4 mt-2.5 sm:mt-4 border-t border-zinc-800/80 flex items-center justify-between text-[8px] sm:text-[11px] font-mono text-zinc-400 gap-1">
+                <span className="hidden sm:inline">VERIFIED DELIVERABLE</span>
+                <span className="text-amber-300 font-bold truncate">READY TO DEPLOY</span>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Real-Time Environment Role & Freelance Collaboration Callout */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-amber-950/40 border-2 border-amber-500/35 relative overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div className="md:col-span-8">
-              <span className="text-xs font-mono text-amber-400 font-bold tracking-wider uppercase block mb-1">
-                AVAILABLE FOR HIRING // REAL-TIME ENVIRONMENT
+        {/* Real-Time Environment Role & Freelance Collaboration Callout (side-by-side on mobile!) */}
+        <div className="p-3.5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-amber-950/40 border border-amber-500/35 relative overflow-hidden">
+          <div className="grid grid-cols-12 gap-3 sm:gap-6 items-center">
+            <div className="col-span-7 md:col-span-8 min-w-0">
+              <span className="text-[8px] sm:text-xs font-mono text-amber-400 font-bold tracking-wider uppercase block mb-1 truncate">
+                AVAILABLE // REAL-TIME ROLE
               </span>
-              <h4 className="text-xl sm:text-2xl font-black text-white">
-                Looking for a Full-Time Role in Digital Marketing &amp; Web Development?
+              <h4 className="text-xs sm:text-xl lg:text-2xl font-black text-white leading-tight">
+                Hiring for Digital Marketing &amp; Web Dev?
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-300 mt-2 max-w-xl">
+              <p className="hidden sm:block text-xs sm:text-sm text-zinc-300 mt-2 max-w-xl">
                 Ready for real-time roles in marketing and web dev — skilled in VS Code, GitHub, Meta/Google Ads, Meesho, Justdial, and AI tools.
               </p>
             </div>
 
-            <div className="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-2.5">
+            <div className="col-span-5 md:col-span-4 flex flex-col gap-1.5 sm:gap-2.5">
               <a
                 href="#contact"
                 onClick={() => soundEffects.playAssembleFanfare()}
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-zinc-950 text-xs font-black text-center transition-all shadow-lg shadow-amber-950"
+                className="px-2.5 sm:px-5 py-2 sm:py-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-zinc-950 text-[10px] sm:text-xs font-black text-center transition-colors shadow-lg shadow-amber-950"
               >
-                Hire for Real-Time Role →
+                Hire Me →
               </a>
               <a
                 href="https://wa.me/917397732494?text=Hi%20Cillian%20Murply!%20We%20are%20interested%20in%20interviewing%20you%20for%20a%20digital%20marketing%20/%20web%20development%20job%20role."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => soundEffects.playArrowLock()}
-                className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold text-center border border-zinc-700 transition-colors"
+                className="px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-[9px] sm:text-xs font-semibold text-center border border-zinc-700 transition-colors"
               >
-                Instant WhatsApp Interview
+                WhatsApp
               </a>
             </div>
           </div>

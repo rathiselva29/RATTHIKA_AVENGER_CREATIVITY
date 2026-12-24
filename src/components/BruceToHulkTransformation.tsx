@@ -132,7 +132,12 @@ export const BruceToHulkTransformation: React.FC = () => {
                 y: hulkActive ? -22 : 24,
                 rotate: hulkActive ? [-2, 1, 0] : 0,
               }}
-              transition={{ type: 'spring', stiffness: 280, damping: 16 }}
+              transition={{
+                type: 'spring',
+                stiffness: 280,
+                damping: 16,
+                rotate: { type: 'tween', duration: 0.45, ease: 'easeOut' },
+              }}
               className="absolute bottom-0 z-20 w-36 h-44 sm:w-40 sm:h-48 object-contain drop-shadow-[0_18px_36px_rgba(132,204,22,0.65)] pointer-events-none"
             />
 

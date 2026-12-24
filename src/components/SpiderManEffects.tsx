@@ -156,41 +156,47 @@ export const SpiderManLaptopAnimation: React.FC = () => {
     return () => clearInterval(interval);
   }, [isPlaying]);
 
-  // Canvas animated background for the laptop scene
+  // Canvas animated background for the laptop scene (pauses off-screen, no shadowBlur)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
+    let animId = 0;
+    let inView = false;
     let width = (canvas.width = canvas.parentElement?.clientWidth || 600);
-    let height = (canvas.height = canvas.parentElement?.clientHeight || 260);
+    let height = (canvas.height = canvas.parentElement?.clientHeight || 240);
 
     const particles: { x: number; y: number; vx: number; vy: number; color: string; size: number }[] = [];
-    for (let i = 0; i < 35; i++) {
+    for (let i = 0; i < 24; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 1.2,
-        vy: (Math.random() - 0.5) * 1.2,
+        vx: (Math.random() - 0.5) * 1.1,
+        vy: (Math.random() - 0.5) * 1.1,
         color: Math.random() > 0.5 ? '#EF4444' : '#3B82F6',
         size: Math.random() * 2 + 1
       });
     }
 
-    const render = () => {
-      ctx.fillStyle = 'rgba(9, 11, 16, 0.3)';
+    let lastFrame = 0;
+    const render = (now: number) => {
+      if (!inView) return;
+      animId = requestAnimationFrame(render);
+      if (now - lastFrame < 40) return;
+      lastFrame = now;
+
+      ctx.fillStyle = 'rgba(9, 11, 16, 0.35)';
       ctx.fillRect(0, 0, width, height);
 
       // Night city skyline silhouette
       ctx.fillStyle = '#0f172a';
       const buildingWidth = 35;
       for (let x = 0; x < width; x += buildingWidth + 6) {
-        const bHeight = 40 + ((x * 13) % 70);
+        const bHeight = 38 + ((x * 13) % 64);
         ctx.fillRect(x, height - bHeight, buildingWidth, bHeight);
 
-        // Windows
         ctx.fillStyle = '#38bdf8';
         for (let wy = height - bHeight + 6; wy < height - 6; wy += 12) {
           if ((x + wy) % 5 === 0) {
@@ -200,7 +206,7 @@ export const SpiderManLaptopAnimation: React.FC = () => {
         ctx.fillStyle = '#0f172a';
       }
 
-      // Web particles
+      // Lightweight particles without expensive shadowBlur
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
@@ -210,37 +216,45 @@ export const SpiderManLaptopAnimation: React.FC = () => {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.shadowBlur = 6;
-        ctx.shadowColor = p.color;
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.fillRect(p.x, p.y, p.size * 1.4, p.size * 1.4);
       }
-
-      animId = requestAnimationFrame(render);
     };
 
-    render();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? false;
+        if (visible && !inView) {
+          inView = true;
+          animId = requestAnimationFrame(render);
+        } else if (!visible && inView) {
+          inView = false;
+          cancelAnimationFrame(animId);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
 
     const handleResize = () => {
       if (!canvas.parentElement) return;
       width = canvas.width = canvas.parentElement.clientWidth;
       height = canvas.height = canvas.parentElement.clientHeight;
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
+      inView = false;
+      observer.disconnect();
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
     };
   }, []);
 
   return (
-    <div className="relative w-full rounded-2xl bg-zinc-950 border-2 border-red-900/50 overflow-hidden shadow-2xl mb-8 group">
+    <div className="relative w-full rounded-2xl bg-zinc-950 border-2 border-red-900/50 overflow-hidden shadow-2xl mb-6 sm:mb-8 group">
       {/* Background canvas night scene */}
-      <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-gradient-to-b from-blue-950/40 via-zinc-950 to-zinc-950">
+      <div className="relative h-44 sm:h-60 w-full overflow-hidden bg-gradient-to-b from-blue-950/40 via-zinc-950 to-zinc-950">
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-70" />
 
         {/* Spider-Man at Laptop Graphic Centerpiece */}

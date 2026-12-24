@@ -5,6 +5,7 @@ interface ComicDialogueBubbleProps {
   character: string;
   heroEmoji: string;
   primaryQuote: string;
+  quoteNode?: React.ReactNode;
   subQuote?: string;
   accentColor: string; // e.g. '#EF4444'
   bgGradient: string; // e.g. 'from-red-950 via-zinc-950 to-black'
@@ -16,6 +17,7 @@ export const ComicDialogueBubble: React.FC<ComicDialogueBubbleProps> = ({
   character,
   heroEmoji,
   primaryQuote,
+  quoteNode,
   subQuote,
   accentColor,
   bgGradient,
@@ -61,7 +63,7 @@ export const ComicDialogueBubble: React.FC<ComicDialogueBubbleProps> = ({
         {/* Primary Punchy Famous Dialogue */}
         <div className="relative z-10">
           <p className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight font-display drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-            "{primaryQuote}"
+            "{quoteNode ?? primaryQuote}"
           </p>
 
           {subQuote && (
