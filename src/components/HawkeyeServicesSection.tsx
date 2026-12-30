@@ -360,7 +360,7 @@ export const HawkeyeServicesSection: React.FC = () => {
           </div>
 
           <a
-            href="https://wa.me/917397732494?text=Hi%20Cillian%20Murply!%20I%20have%20a%20custom%20business%20inquiry%20and%20would%20like%20to%20discuss%20a%20tailored%20solution."
+            href="https://wa.me/917397732494?text=Hi%20RATTHIKA%20S!%20I%20have%20a%20custom%20business%20inquiry%20and%20would%20like%20to%20discuss%20a%20tailored%20solution."
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => soundEffects.playArrowLock()}

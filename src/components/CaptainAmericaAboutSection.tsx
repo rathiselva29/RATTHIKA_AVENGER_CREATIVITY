@@ -70,7 +70,7 @@ export const CaptainAmericaAboutSection: React.FC = () => {
                 <div className="relative aspect-[3/4] w-full rounded-lg sm:rounded-xl overflow-hidden bg-zinc-900">
                   <img
                     src={PORTFOLIO_DATA.profile.avatar}
-                    alt="Cillian Murply - Digital Marketer, Freelancer & Web Developer"
+                    alt="RATTHIKA S - Digital Marketer, Freelancer & Web Developer"
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"

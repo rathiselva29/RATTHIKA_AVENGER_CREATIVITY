@@ -224,7 +224,7 @@ export const ShieldContactSection: React.FC = () => {
             </span>
           </h2>
           <p className="mt-2 sm:mt-3 text-xs sm:text-base text-zinc-300">
-            Web development, digital marketing, and AI skills — united in one direct line to Cillian Murply.
+            Web development, digital marketing, and AI skills — united in one direct line to RATTHIKA S.
           </p>
         </div>
 
@@ -545,11 +545,11 @@ export const ShieldContactSection: React.FC = () => {
                   <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
                   <h3 className="text-xl font-bold text-white">Timeline Convergence Initiated!</h3>
                   <p className="text-xs sm:text-sm text-zinc-300 mt-2 max-w-md mx-auto">
-                    Opening WhatsApp transmission directly with Cillian Murply. If your browser blocked popups, tap below to connect directly:
+                    Opening WhatsApp transmission directly with RATTHIKA S. If your browser blocked popups, tap below to connect directly:
                   </p>
                   <a
                     href={`https://wa.me/917397732494?text=${encodeURIComponent(
-                      `Hi Cillian Murply, I sent a timeline brief regarding ${category}.`
+                      `Hi RATTHIKA S, I sent a timeline brief regarding ${category}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -674,7 +674,7 @@ export const ShieldContactSection: React.FC = () => {
           <div className="relative w-full max-w-2xl bg-zinc-950/90 backdrop-blur-2xl border border-emerald-400/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div className="flex items-center justify-between px-6 py-4 bg-white/[0.04] border-b border-white/10">
               <h3 className="text-sm font-mono font-bold text-emerald-300 uppercase">
-                Curriculum Vitae // Cillian Murply
+                Curriculum Vitae // RATTHIKA S
               </h3>
               <button
                 onClick={() => setShowCvModal(false)}

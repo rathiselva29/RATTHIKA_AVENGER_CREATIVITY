@@ -21,11 +21,11 @@ export const AvengersFooter: React.FC = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <span className="w-8 h-8 rounded-lg bg-red-600 text-white font-black text-xs flex items-center justify-center font-mono">
-              C
+              R
             </span>
             <div>
               <span className="text-white font-bold text-sm block">
-                CILLIAN MURPLY
+                RATTHIKA S
               </span>
               <span className="text-xs text-zinc-400">
                 SoRa Innovative Solution · Neyveli, India
@@ -54,7 +54,7 @@ export const AvengersFooter: React.FC = () => {
         </div>
 
         <div className="mt-8 pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-2">
-          <span>© {new Date().getFullYear()} Cillian Murply</span>
+          <span>© {new Date().getFullYear()} RATTHIKA S</span>
           <div className="flex items-center gap-4">
             <a href="https://github.com/rathiselva29" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-200">GitHub</a>
             <span>·</span>

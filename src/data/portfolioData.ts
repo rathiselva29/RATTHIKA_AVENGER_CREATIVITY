@@ -1,4 +1,3 @@
-import cillianPortrait from '../assets/images/cillian_profile_portrait_1798011154401.jpg';
 import vyEnterprisesBanner from '../assets/images/vy_enterprises_banner_1794302272371.jpg';
 import artikaCreationsBanner from '../assets/images/artika_creations_banner_1794302274633.jpg';
 import habitflowAppBanner from '../assets/images/habitflow_app_banner_1794302275319.jpg';
@@ -53,7 +52,7 @@ export interface JourneyMilestone {
 
 export const PORTFOLIO_DATA = {
   profile: {
-    name: "Cillian Murply",
+    name: "RATTHIKA S",
     role: "Digital Marketer, Freelancer & Modern Web Developer",
     organization: "SoRa Innovative Solution",
     education: "B.E. Computer Science & Engineering (8.2 CGPA)",
@@ -62,7 +61,7 @@ export const PORTFOLIO_DATA = {
     phone: "+91 7397732494",
     email: "ratthikaratthika55@gmail.com",
     alternateEmail: "workwith.ratthika@gmail.com",
-    avatar: cillianPortrait,
+    avatar: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-07-07_at_10.26.18_PM__2__70e04b95.jpeg`,
     bio: "CSE graduate, digital marketer, freelancer, and web developer at SoRa Innovative Solution. I build logos, animated websites, Meta/Google ad funnels, SEO/AEO/GEO growth, and Meesho/Justdial listings.",
     tagline: "Digital Marketing · Web Development · Growth",
     philosophy: "Web Developer by logic. Digital Marketer by strategy. Creator by passion.",
@@ -352,7 +351,7 @@ export const PORTFOLIO_DATA = {
         "On-page SEO (Meta tags, keywords, mobile speed optimization)",
         "Fast cloud hosting deployment on Vercel / Netlify"
       ],
-      whatsappMessage: "Hi Cillian Murply! I am interested in the Business Starter Package for my business. Let's discuss scope and timeline."
+      whatsappMessage: "Hi RATTHIKA S! I am interested in the Business Starter Package for my business. Let's discuss scope and timeline."
     },
     {
       level: "LEVEL 02 · GROWTH",
@@ -371,7 +370,7 @@ export const PORTFOLIO_DATA = {
         "Meesho & Justdial platform catalog integration guidance",
         "Mobile-first cross-device testing & 60fps performance optimization"
       ],
-      whatsappMessage: "Hi Cillian Murply! I would like to get started with the Business Growth Package to scale my company's digital presence."
+      whatsappMessage: "Hi RATTHIKA S! I would like to get started with the Business Growth Package to scale my company's digital presence."
     },
     {
       level: "LEVEL 03 · COMPLETE",
@@ -388,7 +387,7 @@ export const PORTFOLIO_DATA = {
         "Ongoing creative & technical engineering retainer",
         "Custom API integrations & database architectures"
       ],
-      whatsappMessage: "Hi Cillian Murply! Let's collaborate on the Complete Digital Presence Package for full-scale digital transformation."
+      whatsappMessage: "Hi RATTHIKA S! Let's collaborate on the Complete Digital Presence Package for full-scale digital transformation."
     }
   ],
 

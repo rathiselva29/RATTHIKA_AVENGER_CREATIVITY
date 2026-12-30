@@ -64,10 +64,10 @@ export const SuperheroNavbar: React.FC<SuperheroNavbarProps> = ({
             className="flex items-center gap-1.5 sm:gap-2 group whitespace-nowrap shrink-0 min-w-0"
           >
             <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-red-600 to-amber-500 text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-md shadow-red-900/50 group-hover:scale-105 transition-transform font-mono shrink-0">
-              C
+              R
             </span>
             <span className="text-[12px] sm:text-sm lg:text-[15px] font-black tracking-tight text-white group-hover:text-red-400 transition-colors truncate max-w-[115px] sm:max-w-none">
-              CILLIAN MURPLY
+              RATTHIKA S
             </span>
           </a>
 

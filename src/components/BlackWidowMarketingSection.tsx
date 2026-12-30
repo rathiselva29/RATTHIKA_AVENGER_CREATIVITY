@@ -305,7 +305,7 @@ export const BlackWidowMarketingSection: React.FC = () => {
                 Hire Me →
               </a>
               <a
-                href="https://wa.me/917397732494?text=Hi%20Cillian%20Murply!%20We%20are%20interested%20in%20interviewing%20you%20for%20a%20digital%20marketing%20/%20web%20development%20job%20role."
+                href="https://wa.me/917397732494?text=Hi%20RATTHIKA%20S!%20We%20are%20interested%20in%20interviewing%20you%20for%20a%20digital%20marketing%20/%20web%20development%20job%20role."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => soundEffects.playArrowLock()}

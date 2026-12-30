@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { SuperheroNavbar } from './components/SuperheroNavbar';
 import { ParallaxBackground } from './components/ParallaxBackground';
-import { AvengersIntroVideo } from './components/AvengersIntroVideo';
 import { IronManHeroSection } from './components/IronManHeroSection';
 import { CaptainAmericaAboutSection } from './components/CaptainAmericaAboutSection';
 import { BlackWidowMarketingSection } from './components/BlackWidowMarketingSection';
@@ -11,11 +10,12 @@ import { SpiderManProjectsSection } from './components/SpiderManProjectsSection'
 import { ShieldContactSection } from './components/ShieldContactSection';
 import { AvengersFooter } from './components/AvengersFooter';
 import { SpiderManScrollWeb } from './components/SpiderManScrollWeb';
+import { CinematicPortfolioIntro } from './components/CinematicPortfolioIntro';
 import { PORTFOLIO_DATA } from './data/portfolioData';
 
 export default function App() {
   const [activeHero, setActiveHero] = useState<string>('iron-man');
-  const [introVideoOpen, setIntroVideoOpen] = useState<boolean>(false);
+  const [showTemplateIntro, setShowTemplateIntro] = useState<boolean>(true);
 
   // Sync active superhero based on current scroll viewport section (handles tall sticky orbit sections accurately)
   useEffect(() => {
@@ -87,19 +87,28 @@ export default function App() {
     elem?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleTemplateIntroComplete = (targetSectionId?: string) => {
+    setShowTemplateIntro(false);
+    if (targetSectionId && targetSectionId !== 'hero') {
+      window.setTimeout(() => {
+        document.getElementById(targetSectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#090b10] text-slate-100 flex flex-col relative selection:bg-red-600 selection:text-white overflow-x-clip">
       {/* Smooth Parallax Multi-Depth Canvas Background with Marvel Video */}
       <ParallaxBackground
         activeHeroColor={currentHeroData.color}
-        onOpenCinemaVideo={() => setIntroVideoOpen(true)}
+        onOpenCinemaVideo={() => setShowTemplateIntro(true)}
       />
 
       {/* Superhero Top Bar Navigation Contract */}
       <SuperheroNavbar
         activeHero={activeHero}
         onSelectHero={handleSelectHero}
-        onOpenIntroVideo={() => setIntroVideoOpen(true)}
+        onOpenIntroVideo={() => setShowTemplateIntro(true)}
       />
 
       {/* Global Spider-Man Web-Swing Scrolling Effect */}
@@ -109,7 +118,7 @@ export default function App() {
       <main className="flex-1 relative z-10">
         {/* 01. Iron Man: Home & Command Deck */}
         <IronManHeroSection
-          onOpenIntroVideo={() => setIntroVideoOpen(true)}
+          onOpenIntroVideo={() => setShowTemplateIntro(true)}
           onExploreProjects={handleExploreProjects}
         />
 
@@ -135,11 +144,10 @@ export default function App() {
       {/* Unified Footer */}
       <AvengersFooter />
 
-      {/* Cinematic Avengers Assemble Intro Video Modal */}
-      <AvengersIntroVideo
-        isOpen={introVideoOpen}
-        onClose={() => setIntroVideoOpen(false)}
-        onSelectHero={handleSelectHero}
+      {/* New Marvel-Style Cinematic Opening Template (Portal -> 3D Corridor -> 3D Letters -> Red Hero Reveal) */}
+      <CinematicPortfolioIntro
+        isOpen={showTemplateIntro}
+        onComplete={handleTemplateIntroComplete}
       />
     </div>
   );

@@ -6,7 +6,6 @@ import { ComicDialogueBubble } from './ComicDialogueBubble';
 import { IronManHelmetHudSide } from './AvengerCharacterEffects';
 import { ThorMjolnirPowerEffect } from './ThorMjolnirPowerEffect';
 import ironmanCutout from '../assets/images/ironman_cutout.png';
-import cillianPortrait from '../assets/images/cillian_profile_portrait_1798011154401.jpg';
 
 const NATASHA_PORTRAIT_URL = `${import.meta.env.BASE_URL}assets/aistudio/1106548570982711812_9da37aa2.jpeg`;
 
@@ -179,7 +178,7 @@ export const IronManHeroSection: React.FC<IronManHeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Compact Natasha/Cillian Portrait Side-by-Side even on Mobile */}
+          {/* Right Column: Compact Natasha/RATTHIKA S Portrait Side-by-Side even on Mobile */}
           <div className="col-span-5 flex items-start justify-center">
             <div
               ref={portraitCardRef}
@@ -189,10 +188,10 @@ export const IronManHeroSection: React.FC<IronManHeroSectionProps> = ({
               onTouchEnd={handlePointerLeave}
               className="w-full max-w-[160px] sm:max-w-[280px] lg:max-w-[330px] h-[205px] sm:h-[340px] lg:h-[400px] rounded-xl sm:rounded-2xl bg-zinc-950 border border-rose-500/35 shadow-2xl shadow-rose-950/30 relative overflow-hidden group cursor-crosshair select-none"
             >
-              {/* Layer 2 (Behind): Cillian Profile Portrait */}
+              {/* Layer 2 (Behind): RATTHIKA S Profile Portrait */}
               <img
-                src={cillianPortrait}
-                alt="Cillian Murply - Profile Portrait"
+                src={PORTFOLIO_DATA.profile.avatar}
+                alt="RATTHIKA S - Profile Portrait"
                 decoding="async"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 w-full h-full object-cover object-top select-none"
@@ -243,7 +242,7 @@ export const IronManHeroSection: React.FC<IronManHeroSectionProps> = ({
               {/* Bottom Scrim & Compact Caption */}
               <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-2 sm:p-4 pt-8 sm:pt-14 pointer-events-none">
                 <div className="text-[8px] sm:text-xs font-mono text-rose-300 font-semibold truncate">
-                  Cillian Murply
+                  RATTHIKA S
                 </div>
                 <div className="text-[10px] sm:text-base lg:text-lg font-black text-white tracking-tight leading-tight">
                   Digital Marketer &amp; Dev

@@ -325,7 +325,7 @@ export const AvengersIntroVideo: React.FC<AvengersIntroVideoProps> = ({ isOpen, 
           {/* Lower HUD status */}
           <div className="relative z-10 flex items-center justify-between text-xs text-zinc-300 font-mono pt-3 border-t border-white/15 bg-black/40 px-3 rounded-lg">
             <div className="flex items-center gap-2">
-              <span className="text-white font-bold">CILLIAN MURPLY</span>
+              <span className="text-white font-bold">RATTHIKA S</span>
               <span className="text-zinc-600">|</span>
               <span className="text-zinc-400">Co-Founder · SoRa Innovative Solution</span>
             </div>

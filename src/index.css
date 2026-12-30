@@ -155,3 +155,150 @@ html, body {
 ::-webkit-scrollbar-thumb:hover {
   background: #dc2626;
 }
+
+/* Cinematic Portfolio Intro Template Animations (additive, GPU-composited) */
+@keyframes introMonitorWarp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+  70% {
+    transform: translate3d(0, 0, 0) scale(1.08);
+    filter: brightness(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(2.9);
+    filter: brightness(2.25);
+  }
+}
+
+@keyframes introPortalFlash {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.95;
+  }
+  55% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes introCorridorRush {
+  0% {
+    transform: translate3d(0, 0, -280px);
+  }
+  100% {
+    transform: translate3d(0, 0, 1580px);
+  }
+}
+
+/* Authentic Marvel Studios Title Card Choreography (matches uploaded reference 0:15–0:35) */
+@keyframes introMarvelFlight {
+  0% {
+    transform: perspective(900px) rotateX(6deg) rotateY(-34deg) rotateZ(-4deg) translate3d(26%, 6%, 290px) scale(2.65);
+    opacity: 0.92;
+  }
+  28% {
+    transform: perspective(900px) rotateX(34deg) rotateY(-20deg) rotateZ(-7deg) translate3d(14%, -4%, 185px) scale(2.05);
+    opacity: 1;
+  }
+  56% {
+    transform: perspective(950px) rotateX(22deg) rotateY(16deg) rotateZ(-2deg) translate3d(-12%, 1%, 110px) scale(1.62);
+    opacity: 1;
+  }
+  80% {
+    transform: perspective(1050px) rotateX(7deg) rotateY(-5deg) rotateZ(0deg) translate3d(1%, 0%, 24px) scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1100px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translate3d(0%, 0%, 0px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes introMarvelLockupZoom {
+  0% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes introSideProjectDrift {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes introWordmarkSheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes introHeroRevealUp {
+  0% {
+    transform: translate3d(0, 26px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-intro-monitor-warp {
+  animation: introMonitorWarp 3.1s cubic-bezier(0.55, 0.04, 0.72, 0.25) forwards;
+  will-change: transform, filter;
+}
+
+.animate-intro-portal-flash {
+  animation: introPortalFlash 0.85s cubic-bezier(0.35, 0.02, 0.55, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-intro-corridor-rush {
+  animation: introCorridorRush 3s cubic-bezier(0.38, 0.04, 0.62, 1) forwards;
+  will-change: transform;
+}
+
+.animate-intro-marvel-flight {
+  animation: introMarvelFlight 6.8s cubic-bezier(0.28, 0.06, 0.22, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-intro-marvel-lockup {
+  animation: introMarvelLockupZoom 2.8s cubic-bezier(0.18, 0.8, 0.28, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-intro-side-drift {
+  animation: introSideProjectDrift 5.6s linear infinite;
+  will-change: transform;
+}
+
+.animate-intro-wordmark-sheen {
+  animation: introWordmarkSheen 1.5s ease-out 0.2s forwards;
+}
+
+.animate-intro-hero-up {
+  animation: introHeroRevealUp 0.75s cubic-bezier(0.18, 0.86, 0.26, 1) both;
+  will-change: transform, opacity;
+}
+

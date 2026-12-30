@@ -123,7 +123,7 @@ export const SpiderManProjectsSection: React.FC = () => {
                 </a>
 
                 <a
-                  href="https://wa.me/917397732494?text=Hi%20Cillian%20Murply!%20I%20would%20like%20to%20commission%20a%20custom%20artwork%20or%20celebration%20keepsake%20from%20Artika%20Creations."
+                  href="https://wa.me/917397732494?text=Hi%20RATTHIKA%20S!%20I%20would%20like%20to%20commission%20a%20custom%20artwork%20or%20celebration%20keepsake%20from%20Artika%20Creations."
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundEffects.playArrowLock()}
@@ -315,7 +315,7 @@ export const SpiderManProjectsSection: React.FC = () => {
             {/* Modal Footer Actions */}
             <div className="p-4 bg-zinc-900/90 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs text-zinc-400">
-                Designed &amp; Engineered by Cillian Murply
+                Designed &amp; Engineered by RATTHIKA S
               </div>
 
               <div className="flex items-center gap-3">
